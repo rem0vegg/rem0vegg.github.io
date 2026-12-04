@@ -7,38 +7,6 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Scroll progress + nav state ---------- */
-  var progress = document.querySelector(".progress");
-  var siteNav = document.querySelector(".site-nav");
-  var ticking = false;
-  var timeline = document.querySelector(".timeline");
-
-  function updateOnScroll() {
-    ticking = false;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var ratio = max > 0 ? window.scrollY / max : 0;
-    if (progress) progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
-    if (siteNav) siteNav.classList.toggle("is-scrolled", window.scrollY > 8);
-    if (timeline) {
-      var rect = timeline.getBoundingClientRect();
-      var p = (window.innerHeight * 0.6 - rect.top) / rect.height;
-      timeline.style.setProperty("--tp", Math.min(1, Math.max(0, p)).toFixed(3));
-    }
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateOnScroll);
-      }
-    },
-    { passive: true }
-  );
-  window.addEventListener("resize", updateOnScroll);
-  updateOnScroll();
-
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.getElementById("menu-toggle");
   var navMenu = document.getElementById("nav-links");
@@ -60,22 +28,18 @@
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".site-nav")) closeMenu();
     });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
-        closeMenu();
-        menuBtn.focus();
-      }
-    });
   }
 
   /* ---------- Reveal on scroll ---------- */
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
-    // Toggles both ways, so every entrance replays each time it comes back into view
     var revealObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          entry.target.classList.toggle("is-in", entry.isIntersecting);
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          }
         });
       },
       { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
@@ -85,87 +49,37 @@
     reveals.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- Logo effects: inline each [data-fx] logo; the effect plays on entry and resets on exit ---------- */
-  if ("IntersectionObserver" in window && "fetch" in window && !reduceMotion) {
-    var svgSources = {};
-    var fetchSvg = function (src) {
-      if (!svgSources[src]) {
-        svgSources[src] = fetch(src)
-          .then(function (r) {
-            if (!r.ok) throw new Error(src);
-            return r.text();
-          })
-          .then(function (text) {
-            return new DOMParser().parseFromString(text, "image/svg+xml").documentElement;
-          });
-        // Images inside the SVG are relative to the SVG file, not the page
-        var svgBase = new URL(src, document.baseURI);
-        svgSources[src] = svgSources[src].then(function (root) {
-          Array.prototype.forEach.call(root.querySelectorAll("image"), function (im) {
-            im.setAttribute("href", new URL(im.getAttribute("href"), svgBase).href);
-          });
-          return root;
-        });
-      }
-      return svgSources[src];
-    };
+  /* ---------- Active nav link (scroll spy) ---------- */
+  var navLinks = {};
+  document.querySelectorAll(".links a[href^='#']").forEach(function (a) {
+    navLinks[a.getAttribute("href").slice(1)] = a;
+  });
 
-    var fxObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          var el = entry.target;
-          if (el.localName === "img") {
-            // First time in view: swap the static <img> for the inline SVG, then watch the SVG
-            if (!entry.isIntersecting) return;
-            fxObserver.unobserve(el);
-            fetchSvg(el.dataset.svg || el.getAttribute("src")).then(function (root) {
-              var svg = document.importNode(root, true);
-              svg.setAttribute("class", (el.getAttribute("class") || "") + " fx fx-" + el.dataset.fx);
-              if (el.getAttribute("style")) svg.setAttribute("style", el.getAttribute("style"));
-              svg.setAttribute("aria-label", el.alt);
-              el.replaceWith(svg);
-              fxObserver.observe(svg);
-            }).catch(function () { /* keep the static <img> */ });
-            return;
-          }
-          el.classList.toggle("is-playing", entry.isIntersecting);
-        });
-      },
-      { threshold: 0.35 }
-    );
-    document.querySelectorAll("img[data-fx]").forEach(function (el) { fxObserver.observe(el); });
+  function setCurrent(id) {
+    Object.keys(navLinks).forEach(function (key) {
+      if (key === id) navLinks[key].setAttribute("aria-current", "true");
+      else navLinks[key].removeAttribute("aria-current");
+    });
   }
 
-  /* ---------- Section magnet: a settled scroll near a section top eases into it ---------- */
-  if (!reduceMotion) {
-    var MAGNET_PX = 80;     // a settled scroll this close to a section top is pulled in
-    var MAGNET_IDLE = 180;  // ms of stillness required first, so it never fights a gesture
-    var magnetTimer = null;
-    var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setCurrent(entry.target.id || null);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    document.querySelectorAll("header.hero, section[id]").forEach(function (el) { spy.observe(el); });
 
-    var magnetTargets = function () {
-      return Array.prototype.map.call(document.querySelectorAll("header.hero, section[id]"), function (el) {
-        var t = el.getBoundingClientRect().top + window.scrollY - navH;
-        return t < 8 ? 0 : t;
-      });
-    };
-
-    var magnetSettle = function () {
-      var y = window.scrollY;
-      var best = null;
-      magnetTargets().forEach(function (t) {
-        if (best === null || Math.abs(t - y) < Math.abs(best - y)) best = t;
-      });
-      if (best !== null && Math.abs(best - y) > 1 && Math.abs(best - y) <= MAGNET_PX) {
-        window.scrollTo({ top: best, behavior: "smooth" });
-      }
-    };
-
+    // Short last sections may never reach the observer band: mark the last one at page bottom.
     window.addEventListener(
       "scroll",
       function () {
-        clearTimeout(magnetTimer);
-        magnetTimer = setTimeout(magnetSettle, MAGNET_IDLE);
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          setCurrent("contact");
+        }
       },
       { passive: true }
     );
@@ -176,6 +90,7 @@
   var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
 
   if (dialog && triggers.length) {
+    var supportsDialog = typeof dialog.showModal === "function";
     var img = dialog.querySelector(".lb-img");
     var caption = dialog.querySelector(".lb-caption");
     var count = dialog.querySelector(".lb-count");
@@ -203,6 +118,10 @@
 
     triggers.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
+        if (!supportsDialog) {
+          window.open(btn.dataset.full, "_blank", "noopener");
+          return;
+        }
         show(i);
         dialog.showModal();
       });
@@ -214,7 +133,7 @@
 
     // Click on the empty backdrop area closes the dialog.
     dialog.addEventListener("click", function (e) {
-      if (!e.target.closest("img, button, .lb-meta")) dialog.close();
+      if (!e.target.closest("img, button, figcaption, .lb-count")) dialog.close();
     });
 
     dialog.addEventListener("keydown", function (e) {
@@ -235,47 +154,6 @@
     dialog.addEventListener("close", function () {
       img.removeAttribute("src");
       img.classList.remove("is-loaded");
-    });
-  }
-
-  /* ---------- Skill columns: stagger index; page-wide pointer glow; magnetic buttons ---------- */
-  document.querySelectorAll(".skill").forEach(function (el, i) {
-    el.style.setProperty("--i", i);
-  });
-  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    // One glow for the whole page, in viewport coordinates, updated once per frame
-    var glowFrame = false;
-    var glowX = 0;
-    var glowY = 0;
-    window.addEventListener(
-      "pointermove",
-      function (e) {
-        glowX = e.clientX;
-        glowY = e.clientY;
-        if (glowFrame) return;
-        glowFrame = true;
-        window.requestAnimationFrame(function () {
-          document.documentElement.style.setProperty("--gx", glowX + "px");
-          document.documentElement.style.setProperty("--gy", glowY + "px");
-          glowFrame = false;
-        });
-      },
-      { passive: true }
-    );
-
-    // Magnetic buttons: lean slightly toward the pointer
-    document.querySelectorAll(".btn").forEach(function (el) {
-      el.addEventListener(
-        "pointermove",
-        function (e) {
-          var r = el.getBoundingClientRect();
-          var x = (e.clientX - r.left - r.width / 2) * 0.18;
-          var y = (e.clientY - r.top - r.height / 2) * 0.18;
-          el.style.transform = "translate(" + x + "px," + y + "px)";
-        },
-        { passive: true }
-      );
-      el.addEventListener("pointerleave", function () { el.style.transform = ""; });
     });
   }
 
