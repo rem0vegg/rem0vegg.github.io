@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Powershell | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Silent Powershell</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 3</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><img src="assets/rtr-26fb3aecea.webp" alt="Screenshot 1 from the Silent Powershell writeup" width="937" height="267" loading="lazy" decoding="async"></p>
+<p><strong>Q1:</strong> <code>2024-11-06 01:57:54</code></p>
+<p><img src="assets/rtr-c5e968502f.webp" alt="Screenshot 2 from the Silent Powershell writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-dc7f9603b6.webp" alt="Screenshot 3 from the Silent Powershell writeup" width="939" height="376" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-ee1bff63dc.webp" alt="Screenshot 4 from the Silent Powershell writeup" width="947" height="262" loading="lazy" decoding="async"></p>
+<p><strong>Q2:</strong> <code>filesuneedtodownload.s3.eu-north-1.amazonaws.com</code></p>
+<p><img src="assets/rtr-c6de33ec97.webp" alt="Screenshot 5 from the Silent Powershell writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-e618a794e5.webp" alt="Screenshot 6 from the Silent Powershell writeup" width="937" height="256" loading="lazy" decoding="async"></p>
+<p><strong>Q3:</strong> <code>de733beed85f39605fcdea42dddee190506424f2</code></p>
+<p>I parsed <code>Amcache.hve</code> with AmcacheParser and opened it in Timeline Explorer.</p>
+<p><img src="assets/rtr-997560f793.webp" alt="Screenshot 7 from the Silent Powershell writeup" width="1200" height="644" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-af9aa04b6f.webp" alt="Screenshot 8 from the Silent Powershell writeup" width="917" height="278" loading="lazy" decoding="async"></p>
+<p><strong>Q4:</strong> <code>https://github.com/gentilkiwi/mimikatz/archive/refs/heads/master.zip</code></p>
+<p><img src="assets/rtr-e3639a1df2.webp" alt="Screenshot 9 from the Silent Powershell writeup" width="1200" height="562" loading="lazy" decoding="async"></p>
+<p>I opened the Windows Defender Support log at <code>C:\ProgramData\Microsoft\Windows Defender\Support\MPLog-20241029-115405.log</code>.</p>
+<p><img src="assets/rtr-8be38f88a7.webp" alt="Screenshot 10 from the Silent Powershell writeup" width="923" height="301" loading="lazy" decoding="async"></p>
+<p><strong>Q5:</strong> <code>TEAMSUPDATE.BAT</code></p>
+<p>I parsed the <code>TeamsUpdater.exe</code> prefetch and opened it in Timeline Explorer, then hovered over Files Loaded.</p>
+<p><img src="assets/rtr-780f4f3cae.webp" alt="Screenshot 11 from the Silent Powershell writeup" width="1200" height="562" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-a86ca4a0a6.webp" alt="Screenshot 12 from the Silent Powershell writeup" width="943" height="266" loading="lazy" decoding="async"></p>
+<p><strong>Q6:</strong> <code>60003</code></p>
+<p><img src="assets/rtr-12c9521feb.webp" alt="Screenshot 13 from the Silent Powershell writeup" width="1200" height="644" loading="lazy" decoding="async"></p>
+<p>I parsed <code>SRUDB.dat</code> (at <code>C:\Windows\System32\sru\SRUDB.dat</code>) with SrumECmd, opened it in Timeline Explorer, and filtered for <code>TeamsSetup</code>.</p>
+<p><img src="assets/rtr-80a1192684.webp" alt="Screenshot 14 from the Silent Powershell writeup" width="933" height="324" loading="lazy" decoding="async"></p>
+<p><strong>Q7:</strong> <code>https://filebin.net/archive/0rkhisv2iq4slveo/kape.zip</code></p>
+<p>I opened <code>WebCacheV01.dat</code> with IECacheView. There was a zip folder downloaded from S3.</p>
+<p><img src="assets/rtr-251381fb48.webp" alt="Screenshot 15 from the Silent Powershell writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-e2149e6402.webp" alt="Screenshot 16 from the Silent Powershell writeup" width="925" height="298" loading="lazy" decoding="async"></p>
+<p><strong>Q8:</strong> <code>TeamsUpdater</code></p>
+<p>I opened the SOFTWARE hive with RegistryExplorer and went to <code>TaskCache</code>.</p>
+<p><img src="assets/rtr-949cf69dad.webp" alt="Screenshot 17 from the Silent Powershell writeup" width="1200" height="643" loading="lazy" decoding="async"></p>
+<p><strong>Q9:</strong> <code>{A4F7ED3E-E7CD-4539-8E79-D73B568FC298}</code></p>
+<p>The Q8 image also shows the GUID of the task.</p>
+<p><img src="assets/rtr-84a2d9e08e.webp" alt="Screenshot 18 from the Silent Powershell writeup" width="945" height="448" loading="lazy" decoding="async"></p>
+<p><strong>Q10:</strong> <code>powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Users\Eli\AppData\Local\Temp\Teams.ps1</code></p>
+<p>The Q8 image also shows the command that runs when this task starts.</p>
+<p><img src="assets/rtr-6445656b58.webp" alt="Screenshot 19 from the Silent Powershell writeup" width="918" height="256" loading="lazy" decoding="async"></p>
+<p><strong>Q11:</strong> <code>192.168.137.132:443</code></p>
+<p>I extracted the resident file from the MFT with <code>MFTECmd -f "$MFT" --dr --csv "output"</code>. That gave <code>Teams.ps1</code>. Then I decoded its base64 string.</p>
+<p><img src="assets/rtr-22c91d486c.webp" alt="Screenshot 20 from the Silent Powershell writeup" width="1200" height="150" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-b83c0a3635.webp" alt="Screenshot 21 from the Silent Powershell writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p>That gives the IP and port.</p>
+<p><img src="assets/rtr-6036a03e35.webp" alt="Screenshot 22 from the Silent Powershell writeup" width="923" height="371" loading="lazy" decoding="async"></p>
+<p><strong>Q12:</strong> <code>Employees_Contact_Info.pdf</code></p>
+<p><img src="assets/rtr-6d6121907f.webp" alt="Screenshot 23 from the Silent Powershell writeup" width="1200" height="562" loading="lazy" decoding="async"></p>
+<p>I checked the PowerShell history (<code>ConsoleHistory.txt</code>) at <code>C:\Users\Eli\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine</code>.</p>
+<p><img src="assets/rtr-4c0698b6ed.webp" alt="Screenshot 24 from the Silent Powershell writeup" width="946" height="284" loading="lazy" decoding="async"></p>
+<p><strong>Q13:</strong> <code>balikvar@laffa.com</code></p>
+<p>I used this script to parse <code>Windows.edb</code>:</p>
+<pre><code class="language-python">from dissect.esedb import EseDB
+db = EseDB(open(&quot;Windows.edb&quot;, &quot;rb&quot;))
+table = db.table(&quot;SystemIndex_PropertyStore&quot;)
+for record in table.records():
+    try:
+        path = record.get(&quot;4447-System_ItemPathDisplay&quot;)
+        summary = record.get(&quot;4625-System_Search_AutoSummary&quot;)
+        if path and summary:
+            print(f&quot;\n{'='*60}&quot;)
+            print(f&quot;File: {path}&quot;)
+            print(f&quot;Content:\n{summary}&quot;)
+    except:
+        pass
+</code></pre>
+<p><img src="assets/rtr-299c0ee187.webp" alt="Screenshot 25 from the Silent Powershell writeup" width="1200" height="164" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-0645141fd5.webp" alt="Screenshot 26 from the Silent Powershell writeup" width="960" height="276" loading="lazy" decoding="async"></p>
+<p><strong>Q14:</strong> <code>2024-11-06 02:16:50</code></p>
+<p>I parsed <code>Security.evtx</code> with EvtxeCmd, opened it in Timeline Explorer, and filtered for EventID 1102 (Audit Log Cleared).</p>
+<p><img src="assets/rtr-e75e79f4ce.webp" alt="Screenshot 27 from the Silent Powershell writeup" width="1200" height="644" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-847a411b15.webp" alt="Screenshot 28 from the Silent Powershell writeup" width="937" height="313" loading="lazy" decoding="async"></p>
+<p><strong>Q15:</strong> <code>KAPE</code></p>
+<p>Q7 already showed that the threat actor installed the artifact parser KAPE.</p>
+<p><img src="assets/rtr-5f09222dfe.webp" alt="Screenshot 29 from the Silent Powershell writeup" width="928" height="278" loading="lazy" decoding="async"></p>
+<p><strong>Q16:</strong> <code>blackrose</code></p>
+<p><img src="assets/rtr-85f66abb5e.webp" alt="Screenshot 30 from the Silent Powershell writeup" width="1200" height="445" loading="lazy" decoding="async"></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="rtr2-2026-silent-breach.html"><span>← Previous</span>Silent Breach</a>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-threat-trace.html"><span>Next →</span>Threat Trace</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-3/Operation%20Silent%20Powershell.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

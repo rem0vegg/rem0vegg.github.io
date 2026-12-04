@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>baby gideon | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Crypto writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>baby gideon</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Crypto</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<pre><code>what_VmpGYVYxVXhVWGxXYkZwT1UwZG9VVlV3Wkc5VlJscDBZMGhLVGxac1NsZFpWVnByVm1zeFdGcEVXbFpXYkVwRVZrUkdZVkl4WkZsalJsWlhWakpvVFZkV1VrZGtNVVp 6VVd4V1RsSkVRVGs9_is this?
+</code></pre>
+<p><strong>Attachment:</strong> <code>dist.zip</code>
+<strong>Author:</strong> kavakoss</p>
+<p><strong>Solution:</strong></p>
+<p>When I tried to extract the attachment, it asked for a password. I went back to the description and saw what looks like a base64 string. Because the string is long, I assumed it is nested base64. After decoding it several times, I got the zip password <code>h3r3_15_y0uR_p455w0rdd</code>, then extracted the zip. There are 2 files: <code>secret.png</code> and <code>notes.txt</code>.</p>
+<p><img src="assets/regen-32840a92e9.webp" alt="Screenshot 1 from the baby gideon writeup" width="405" height="315" loading="lazy" decoding="async"></p>
+<p><code>notes.txt</code>:</p>
+<blockquote>
+<p>a strange message was found inside an old journal, written using unfamiliar symbols.
+at first glance, it looks meaningless, as if it were never meant to be read
+however, the message is not random.
+some says the symbols come from a town where mysteries are normal,
+and secrets are always watching</p>
+</blockquote>
+<p>Looking at the image, it looks like a cipher, so I searched Google for "gideon cipher".</p>
+<p><img src="assets/regen-7b77ee7f72.webp" alt="Screenshot 2 from the baby gideon writeup" width="1200" height="261" loading="lazy" decoding="async"></p>
+<p>I found an article: https://gravityfalls.fandom.com/wiki/List_of_cryptograms/Episodes. It lists the ciphers from the cartoon <em>Gravity Falls</em>. After scrolling, I found a cipher whose characters match <code>secret.png</code>: <strong>Bill's symbol substitution cipher</strong>.</p>
+<p><img src="assets/regen-e6ebf666d2.webp" alt="Screenshot 3 from the baby gideon writeup" width="783" height="467" loading="lazy" decoding="async"></p>
+<p>I translated it with that cipher and got the flag.</p>
+<p><strong>Flag:</strong> <code>PETIR{EZCHALLCRYPTOBABY}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-8x8-6x4.html"><span>← Previous</span>8x8=6x4</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-bang-mursid.html"><span>Next →</span>bang mursid</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/crypto/baby%20gideon%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

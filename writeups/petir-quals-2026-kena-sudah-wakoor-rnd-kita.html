@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kena sudah wakoor rnd kita | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>kena sudah wakoor rnd kita</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">hard</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>wakoor rnd kita got hit by malware again. Please find out where the malware came from. Flip over the important files of wakoor rnd. The flag is inside one of those files.</em></p>
+<p><strong>Attachment:</strong> https://binusianorg-my.sharepoint.com/personal/owen_bong_binus_ac_id/_layouts/15/guestaccess.aspx?share=IQAD5j9ArNR4T7rk_w5thk-xAZ-cmLn4kUoQ6rnfRs1--yM&amp;e=uSsbiS (<code>.ad1</code> file)
+<strong>Author:</strong> wavess</p>
+<p><strong>Solution:</strong></p>
+<p>This challenge gives a <code>.ad1</code> file. I mounted it and opened it with Autopsy:</p>
+<p><img src="assets/regen-bc9c11e738.webp" alt="Screenshot 1 from the kena sudah wakoor rnd kita writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>In Web History I found a GitHub gist link, <code>thekeyofmolwer.txt</code>, and its content is the password: <code>sumpahkalianharuscobainayamcekobsddahbeneranenakbgt</code></p>
+<p>Then I checked the Chrome Cache folder:</p>
+<p><img src="assets/regen-fb5ca507b1.webp" alt="Screenshot 2 from the kena sudah wakoor rnd kita writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>There it is. I extracted all the files and analyzed them with ChromeCacheViewer:</p>
+<p><img src="assets/regen-119cd06669.webp" alt="Screenshot 3 from the kena sudah wakoor rnd kita writeup" width="1200" height="564" loading="lazy" decoding="async"></p>
+<p>I found a Discord message cache containing a direct message with a link to download the malware (<code>cekoko.zip</code> → <code>cekoko.exe</code>):</p>
+<p><img src="assets/regen-7d8ee1799b.webp" alt="Screenshot 4 from the kena sudah wakoor rnd kita writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p>I extracted <code>cekoko.zip</code> with the password from <code>thekeyofmolwer.txt</code>. Then I analyzed the malware with PyInstxtractor. <code>cekoko.exe</code> is obfuscated with <strong>PyArmor</strong>. One way to deobfuscate it is to dump its memory. But this program closes very quickly, so I opened ProcMon and set a filter like this:</p>
+<p><img src="assets/regen-d116159c36.webp" alt="Screenshot 5 from the kena sudah wakoor rnd kita writeup" width="925" height="290" loading="lazy" decoding="async"></p>
+<p>When the <code>WriteFile</code> filter triggers, I quickly suspended <code>cekoko.exe</code> with Process Hacker and made a full dump.</p>
+<p>After I got the full dump, I analyzed it with HxD. I found the KEY <code>6562806effeea10e</code>, and the Telegram API link the malware uses to upload to a Telegram bot: https://api.telegram.org/bot8774272808:AAFNsiQNEzheqdkZNKnJaM2edub9y6VUO_w/sendDocument, with chat_id <code>-1003845646754</code>.</p>
+<p>Since I know the bot token and chat_id, I can use the <code>getChat?chat_id=value</code> method to get info about a chat, group, or channel:</p>
+<p>https://api.telegram.org/bot8774272808:AAFNsiQNEzheqdkZNKnJaM2edub9y6VUO_w/getChat?chat_id=-1003845646754</p>
+<p><img src="assets/regen-ffff651bbb.webp" alt="Screenshot 6 from the kena sudah wakoor rnd kita writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p>This gives an invite link to join the bot's chat: https://t.me/+bFLOYRH3TCk3ZDI1. Inside, there are many encrypted files from the malware's runs, including wakoor rnd's file:</p>
+<p><code>C_Userswakoor_rndDocuments2b9f8bfe5d78a0994a6d618bc0439413.ayamceko</code></p>
+<p>That file is the flag, so I just need to decrypt it:</p>
+<pre><code class="language-python">#!/usr/bin/env python3
+import argparse, sys
+from pathlib import Path
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
+
+KEY = b&quot;6562806effeea10e&quot;
+
+def decrypt(data, key, raw=False):
+    if len(data) &lt; 32 or len(data[16:]) % 16:
+        raise ValueError(&quot;Invalid IV/ciphertext length&quot;)
+    iv, ct = data[:16], data[16:]
+    pt = AES.new(key, AES.MODE_CBC, iv).decrypt(ct)
+    return pt if raw else unpad(pt, 16)
+
+def iter_files(paths, recursive):
+    for p in map(Path, paths):
+        if p.is_file():
+            yield p
+        elif p.is_dir():
+            yield from p.glob(&quot;**/*.ayamceko&quot; if recursive else &quot;*.ayamceko&quot;)
+        else:
+            print(f&quot;[!] Missing: {p}&quot;, file=sys.stderr)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;paths&quot;, nargs=&quot;+&quot;)
+    ap.add_argument(&quot;--key&quot;, default=KEY.decode())
+    ap.add_argument(&quot;-o&quot;, &quot;--output-dir&quot;, type=Path)
+    ap.add_argument(&quot;-s&quot;, &quot;--suffix&quot;, default=&quot;.decrypted.bin&quot;)
+    ap.add_argument(&quot;-r&quot;, &quot;--recursive&quot;, action=&quot;store_true&quot;)
+    ap.add_argument(&quot;--raw&quot;, action=&quot;store_true&quot;)
+    args = ap.parse_args()
+    key = args.key.encode()
+    if len(key) != 16:
+        sys.exit(&quot;[!] Key must be exactly 16 bytes&quot;)
+    if args.output_dir:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    for src in iter_files(args.paths, args.recursive):
+        dst_name = src.name.removesuffix(&quot;.ayamceko&quot;) + args.suffix
+        dst = (args.output_dir / dst_name) if args.output_dir else src.with_name(dst_name)
+        try:
+            dst.write_bytes(decrypt(src.read_bytes(), key, args.raw))
+            print(f&quot;[+] {src} -&gt; {dst}&quot;)
+        except Exception as e:
+            failed += 1
+            print(f&quot;[!] Failed {src}: {e}&quot;, file=sys.stderr)
+    return int(failed &gt; 0)
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</code></pre>
+<p>Decrypted result:</p>
+<p><img src="assets/regen-7b6af5b8eb.webp" alt="Screenshot 7 from the kena sudah wakoor rnd kita writeup" width="1200" height="80" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{kalian_bener_bener_harus_coba_ayam_tiga_rasa}</code></p>
+<p>https://t.me/+bFLOYRH3TCk3Z</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-i-love-sudoku.html"><span>← Previous</span>i love sudoku</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-kocak-geming.html"><span>Next →</span>Kocak geming</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/kena%20sudah%20wakoor%20rnd%20kita%20-%20hard.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

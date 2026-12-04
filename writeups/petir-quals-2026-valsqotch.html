@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valsqotch | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Crypto writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>Valsqotch</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Crypto</span><span class="wu-diff">hard</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<blockquote>
+<p>"The first and best victory is to conquer self" - Plato
+"Fortune favors the bold" - P. Vergilius Maro
+"Hope is a waking dream." - Aristotle</p>
+</blockquote>
+<p><code>neo-2.arqonara.com:25263</code> (Forge 1.20.1)</p>
+<p><strong>Attachment:</strong> <code>mods.zip</code>
+<strong>Author:</strong> owl＊tree feat.chi＊tree</p>
+<p><strong>Solution:</strong></p>
+<p>The challenge description gives the server IP and port, and says the server is Forge 1.20.1. So I created a Minecraft Forge client for version 1.20.1 and loaded all the mods from the attachment. When I first joined the server, there was a rat's nest:</p>
+<p><img src="assets/regen-e711046dfc.webp" alt="Screenshot 1 from the Valsqotch writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>Inside a building there are many slot machines. Then I checked the config of the crypto mod and found the percentages set on the slot machines:</p>
+<pre><code>#A list of items to allow being gambled with, you can have a max total of 9 different items!
+valid_gambling_items = [&quot;minecraft:diamond&quot;, &quot;minecraft:emerald&quot;, &quot;minecraft:bread&quot;, &quot;minecraft:amethyst_shard&quot;, &quot;minecraft:quartz&quot;, &quot;minecraft:golden_apple&quot;, &quot;minecraft:dragon_egg&quot;]
+#Percentage that 2 of the same will occur in the slot machine [0.1 = 10%, 1.0 = 100%] (Range: 0.0 - 1.0)
+double_win_chance = 0.2
+#Percentage that 3 of the same will occur in the slot machine [0.1 = 10%, 1.0 = 100%] (Range: 0.0 - 1.0)
+triple_win_chance = 0.1
+#Set the amount of items you return when you have 2 of the same in the slots machine. (Valid Range: 1 - 8)
+double_payout_amount = 2
+#Set the amount of items you return when you have 3 of the same in the slots machine. Note that setting this will prevent spinning the slot machine when the output slot + this value is more then the stack limit! Also keep this value higher than double_payout_amount (Valid Range: 1 - 16)
+triple_payout_amount = 3
+</code></pre>
+<p>The jackpot chance is tiny, and I did not know how to solve this the crypto way. So I decided to mine diamonds and exchange them for genso balance. The flag is sold for 3,676,767 genso balance, and 1 diamond is worth 670 genso balance. So I needed about 85-86 stacks of diamonds to buy the flag.</p>
+<p>I did not mine manually. I used a mod called <strong>Baritone</strong>, a pathfinding bot for automation such as mining. You use it by typing <code>#mine block1 block2 …</code> in chat. Since I needed diamonds, I typed <code>#mine minecraft:diamond_ore minecraft:deepslate_diamond_ore</code>. The mod then automatically finds and mines those 2 blocks. While waiting for the diamonds to collect, I could work on other challenges 🗿</p>
+<p><img src="assets/regen-2af4abdaf9.webp" alt="Screenshot 2 from the Valsqotch writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{Audentes-fortuna-iuvat-Aut-magnam-vicimus-aut-domum-redimus}</code></p>
+<p><strong>Proof:</strong></p>
+<p><img src="assets/regen-7b4469398f.webp" alt="Screenshot 3 from the Valsqotch writeup" width="1200" height="675" loading="lazy" decoding="async"></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-pppnnnggg.html"><span>← Previous</span>pppnnnggg</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-wave-to-the-camera.html"><span>Next →</span>wave to the camera</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/crypto/Valsqotch%20-%20hard.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

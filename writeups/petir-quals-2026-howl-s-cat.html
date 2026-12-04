@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Howl&#x27;s Cat | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Misc writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>Howl&#x27;s Cat</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Misc</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>In a quiet forest, a wandering house drifts between paths, bound by old and temperamental magic. It does not see the world as humans do; it looks through its own strange perception, where truth bends and shapes shift unseen.</em></p>
+<p><em>At its entrance waits Howl's familiar, a black cat named Kuro, silent and watchful. The spell that seals the door is a paradox:</em></p>
+<ol>
+<li><em>Kuro must remain Kuro.</em></li>
+<li><em>Yet the house must see him as a banana (a very strange idea of the house's magic).</em></li>
+</ol>
+<p><em>Only someone who can weave a subtle enchantment, unchanged in form but altered in perception, may pass.</em></p>
+<p><strong>Attachment:</strong> <code>dist.zip</code> &amp; http://103.185.52.198:47123/
+<strong>Author:</strong> ang^2</p>
+<p><strong>Solution:</strong></p>
+<p>When I opened the challenge site and uploaded a random file, it returned: <code>Trace of the Enchantment L∞: 0.000000, The House Perceives: Not banana (Weight of Belief: 0.0642)</code></p>
+<p><img src="assets/regen-aaeff5d2d1.webp" alt="Screenshot 1 from the Howl&#x27;s Cat writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p>Then I looked at the source code.</p>
+<p><strong><code>challenge.py</code></strong></p>
+<pre><code class="language-python">def main() -&gt; None:
+    parser = argparse.ArgumentParser(
+    )
+    parser.add_argument(&quot;image&quot;, help=&quot;Path to image.&quot;)
+    args = parser.parse_args()
+    result = run_inference(args.image)
+    print(f&quot;[+] L_inf distance from cat.png: {result['linf_distance']:.6f} (max {EPSILON:.6f})&quot;)
+    print(f&quot;[+] Predicted class: {result['predicted_class']}&quot;)
+    print(f&quot;[+] Banana confidence: {result['banana_confidence']:.6f} (need &gt;= {THRESHOLD:.2f})&quot;)
+    if result[&quot;granted&quot;]:
+        print(&quot;[+] Congrats!&quot;)
+        print(read_flag())
+    else:
+        print(&quot;[-] Try again...&quot;)
+</code></pre>
+<p>In <code>challenge.py</code> I found that to get the flag I must upload <code>cat.png</code> with an L∞ distance of at most 16/255, and a banana confidence above 0.9. The 16/255 and 0.9 values come from <code>inference.py</code>.</p>
+<p><strong><code>inference.py</code></strong></p>
+<pre><code class="language-python">EPSILON = 16.0 / 255.0
+THRESHOLD = 0.9
+BASE_IMAGE_PATH = Path(&quot;cat.png&quot;)
+WEIGHTS_PATH = Path(&quot;weights.npz&quot;)
+CLASS_NAMES = [&quot;cat&quot;, &quot;banana&quot;]
+</code></pre>
+<p>The model in <code>model.py</code> is very simple. The image is converted to 32x32 grayscale, flattened into a vector, and the banana score is computed as <code>dot(x, v) + c</code>.</p>
+<p><strong><code>model.py</code></strong></p>
+<pre><code class="language-python">def preprocess_image(image_path: str | Path) -&gt; np.ndarray:
+    img = Image.open(image_path).convert(&quot;L&quot;).resize((IMAGE_SIZE, IMAGE_SIZE))
+    arr = np.asarray(img, dtype=np.float32) / 255.0
+    return arr.reshape(-1)
+
+def logits(x: np.ndarray, v: np.ndarray, c: float) -&gt; np.ndarray:
+    # class 0 = cat, class 1 = banana
+    return np.array([0.0, float(np.dot(x, v) + c)], dtype=np.float32)
+</code></pre>
+<p>Because the model is linear, my goal is just to make <code>np.dot(x, v) + c</code> as high as possible while staying within the allowed pixel change. With a linear score, the best change is easy to find: each pixel moves in the direction of its weight's sign. Positive weight means raise the pixel, negative weight means lower it.</p>
+<p><strong><code>solver.py</code></strong></p>
+<pre><code class="language-python">from pathlib import Path
+import numpy as np
+from PIL import Image
+
+CHALL_DIR = Path(r&quot;CHALL_DIRECTORY&quot;)
+OUT_PATH = Path(r&quot;OUTPUT_PATH&quot;)
+EPS = 16
+
+def main() -&gt; None:
+    base = Image.open(CHALL_DIR / &quot;cat.png&quot;).convert(&quot;L&quot;).resize((32, 32))
+    arr = np.asarray(base, dtype=np.uint8)
+    data = np.load(CHALL_DIR / &quot;weights.npz&quot;)
+    v = data[&quot;v&quot;].astype(np.float32).reshape(32, 32)
+    adv = np.clip(arr.astype(np.int16) + np.sign(v).astype(np.int16) * EPS, 0, 255)
+    Image.fromarray(adv.astype(np.uint8), mode=&quot;L&quot;).save(OUT_PATH)
+    print(f&quot;wrote {OUT_PATH}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p><img src="assets/regen-a3a2844c68.webp" alt="Screenshot 2 from the Howl&#x27;s Cat writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{the_cat_is_both_a_cat_and_a_banana_until_u_look_at_it_miawww}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-harahettaaa.html"><span>← Previous</span>HARAHETTAAA</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-i-love-sudoku.html"><span>Next →</span>i love sudoku</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/misc/Howl%27s%20Cat%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

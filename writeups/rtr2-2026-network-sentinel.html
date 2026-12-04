@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Sentinel | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Network Sentinel</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><strong>Q1:</strong> <code>Bonitasoft</code></p>
+<p>I filtered HTTP first. Many requests went to a Bonita endpoint.</p>
+<p><img src="assets/rtr-668ebdb982.webp" alt="Screenshot 1 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Then I checked <code>alerts.json</code> and searched for "Bonita". That gave the full name:</p>
+<p><img src="assets/rtr-fbc9def993.webp" alt="Screenshot 2 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Q2:</strong> <code>Credential Stuffing</code></p>
+<p>I filtered HTTP with the POST method. Many requests were sent to <code>loginservice</code>.</p>
+<p><img src="assets/rtr-62677922cf.webp" alt="Screenshot 3 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>When I looked at the requests, the attacker tried different usernames and passwords. That is a sign of credential stuffing.</p>
+<p><strong>Q3:</strong> <code>CVE-2022-25237</code></p>
+<p><code>alerts.json</code> shows a Bonitasoft Authorization Bypass CVE: <code>CVE_2022_25237</code>.</p>
+<p><img src="assets/rtr-ccc6328280.webp" alt="Screenshot 4 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Q4:</strong> <code>i18ntranslation</code></p>
+<p><img src="assets/rtr-496ca7f444.webp" alt="Screenshot 5 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Still with the POST filter, if I scroll down, I can see the attacker inserted a string into the API URL.</p>
+<p><strong>Q5:</strong> <code>59</code></p>
+<p>I added <code>username</code> as a new column and filtered POST. I excluded the urlencoded value <code>install</code>, and only kept requests to the <code>loginservice</code> endpoint.</p>
+<p><img src="assets/rtr-3716a808f6.webp" alt="Screenshot 6 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Q6:</strong> <code>seb.broom@forela.co.uk:g0vernm3nt</code></p>
+<p><img src="assets/rtr-afbcb4c657.webp" alt="Screenshot 7 from the Network Sentinel writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>I sorted by the email value. Four credentials were tried many times with the same username and password.</p>
+<p><strong>Q7:</strong> <code>pastes.io</code></p>
+<p>After the threat actor logged in with those credentials, they used a string to exploit the RCE vulnerability. They then installed a script from <code>pastes.io</code>.</p>
+<p><img src="assets/rtr-e71273a279.webp" alt="Screenshot 8 from the Network Sentinel writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Q8:</strong> <code>hffgra4unv</code></p>
+<p><img src="assets/rtr-0a993239dc.webp" alt="Screenshot 9 from the Network Sentinel writeup" width="740" height="198" loading="lazy" decoding="async"></p>
+<p>Opening the link from Q7 gives a bash script that redirects the download to <code>pastes.io/raw/hffgra4unv</code>.</p>
+<p><strong>Q9:</strong> <code>/home/ubuntu/.ssh/authorized_keys</code></p>
+<p>Opening <code>pastes.io/raw/hffgra4unv</code> gives an <code>authorized_keys</code> file.</p>
+<p><img src="assets/rtr-c6846c7ec8.webp" alt="Screenshot 10 from the Network Sentinel writeup" width="1200" height="109" loading="lazy" decoding="async"></p>
+<p>In the Q8 image, the script tries to replace the server's <code>authorized_keys</code> with the threat actor's <code>authorized_keys</code>.</p>
+<p><strong>Q10:</strong> <code>T1098.004</code></p>
+<p><img src="assets/rtr-5db17acf98.webp" alt="Screenshot 11 from the Network Sentinel writeup" width="1200" height="352" loading="lazy" decoding="async"></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="rtr2-2026-crypto-trace.html"><span>← Previous</span>Crypto Trace</a>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-open-bucket.html"><span>Next →</span>Open Bucket</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-2/Operation%20Network%20Sentinel.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

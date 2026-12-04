@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Insight | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Binary Insight</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><strong>Q1:</strong> <code>dc6267608ddfcc5c80571ccd46475a03fb667baf8620d0e91c93ccacacf97ef6</code></p>
+<p><img src="assets/rtr-1cd2e364a3.webp" alt="Screenshot 1 from the Binary Insight writeup" width="1200" height="144" loading="lazy" decoding="async"></p>
+<p><strong>Q2:</strong> <code>Visual Studio</code></p>
+<p><img src="assets/rtr-4fb5f977a8.webp" alt="Screenshot 2 from the Binary Insight writeup" width="796" height="605" loading="lazy" decoding="async"></p>
+<p><strong>Q3:</strong> <code>32 bit</code></p>
+<p>The Q2 image shows 32 bit.</p>
+<p><strong>Q4:</strong> <code>Tidak</code> (No)</p>
+<p><img src="assets/rtr-3ee2a39b1b.webp" alt="Screenshot 3 from the Binary Insight writeup" width="1152" height="266" loading="lazy" decoding="async"></p>
+<p>The Q2 image also shows an absolute PDB path.</p>
+<p><strong>Q5:</strong> <code>cdecl</code></p>
+<p><img src="assets/rtr-0762052872.webp" alt="Screenshot 4 from the Binary Insight writeup" width="692" height="189" loading="lazy" decoding="async"></p>
+<p><code>add esp, 14h</code> is the caller cleaning up a 20-byte stack (14h). That is a sign of <code>cdecl</code>.</p>
+<p><strong>Q6:</strong> <code>ESP</code></p>
+<p><img src="assets/rtr-badb33c1c3.webp" alt="Screenshot 5 from the Binary Insight writeup" width="431" height="222" loading="lazy" decoding="async"></p>
+<p><strong>Q7:</strong> <code>ESP+4</code></p>
+<p><strong>Q8:</strong> <code>ESP+8</code></p>
+<p><strong>Q9:</strong> <code>ESP+C</code></p>
+<p><strong>Q10:</strong> <code>ESP+10</code></p>
+<p><strong>Q11:</strong> <code>EAX</code></p>
+<p><img src="assets/rtr-4a1f91d9ae.webp" alt="Screenshot 6 from the Binary Insight writeup" width="373" height="148" loading="lazy" decoding="async"></p>
+<p><strong>Q12:</strong> <code>fastcall</code></p>
+<p><strong>Q13:</strong> <code>ECX</code></p>
+<p><img src="assets/rtr-bb73b33515.webp" alt="Screenshot 7 from the Binary Insight writeup" width="342" height="165" loading="lazy" decoding="async"></p>
+<p><strong>Q14:</strong> <code>EDX</code></p>
+<p><strong>Q15:</strong> <code>ESP</code></p>
+<p><strong>Q16:</strong> <code>ESP+4</code></p>
+<p><strong>Q17:</strong> <code>ESP+8</code></p>
+<p><strong>Q18:</strong> <code>64 bit</code></p>
+<p><img src="assets/rtr-ee1a365018.webp" alt="Screenshot 8 from the Binary Insight writeup" width="796" height="605" loading="lazy" decoding="async"></p>
+<p><strong>Q19:</strong> <code>RCX</code></p>
+<p><img src="assets/rtr-5fcc237857.webp" alt="Screenshot 9 from the Binary Insight writeup" width="402" height="160" loading="lazy" decoding="async"></p>
+<p><strong>Q20:</strong> <code>RDX</code></p>
+<p><strong>Q21:</strong> <code>R8</code></p>
+<p><strong>Q22:</strong> <code>R9</code></p>
+<p><strong>Q23:</strong> <code>RSP+20</code></p>
+<p><strong>Q24:</strong> <code>RAX</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <span></span>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-crypto-trace.html"><span>Next →</span>Crypto Trace</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-2/Operation%20Binary%20Insight.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

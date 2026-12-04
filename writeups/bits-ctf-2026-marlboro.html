@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marlboro | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from BITS CTF 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">BITS CTF · 2026</p>
+    <h1>Marlboro</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<blockquote>
+<p>"The smoke rises, carrying secrets within... Where there's smoke, there's fire..."
+We intercepted an encrypted transmission from a mysterious server. The data appears to be lost, but rumor has it some ancient legend is somewhere in this image.
+The original sender was obsessed with a programming language from hell itself - one where code mutates, logic inverts, and sanity is optional and insanity is permanence.</p>
+</blockquote>
+<p>The challenge provided a file named <code>SaveMeFromThisHell.zip</code>. Initial analysis of the archive using <code>file</code>, <code>binwalk</code>, and <code>exiftool</code> revealed nothing suspicious. The ZIP metadata appeared clean and normal. After extracting the archive, a single image file was obtained: <code>Marlboro.jpg</code>.</p>
+<p>Further inspection of <code>Marlboro.jpg</code> using <code>binwalk</code> revealed embedded files hidden within the image. The scan detected two additional files: <code>smoke.png</code> and <code>encrypted.bin</code>. To recover these files, <code>foremost</code> was used against the JPEG, successfully extracting both hidden artifacts for deeper analysis.</p>
+<p>The file <code>smoke.png</code> was then examined using <a href="https://www.aperisolve.com/a17b0446c97023623c4cedf63d88b06a">Aperi'Solve</a> to perform steganographic and metadata analysis. Within the EXIF metadata, a Base64-encoded string was discovered. After decoding it, the result pointed to the following URL:</p>
+<pre><code>https://zb3.me/malbolge-tools/
+</code></pre>
+<p>This strongly suggested that the challenge involved the Malbolge programming language  a notoriously complex and self-modifying esoteric language.</p>
+<p>To continue the investigation, <code>zsteg</code> was run against <code>smoke.png</code>. This revealed embedded hidden text containing a decryption key and instructions:</p>
+<pre><code># Marlboro Decryption Key
+# Format: 32-byte XOR key in hexadecimal
+KEY=c7027f5fdeb20dc7308ad4a6999a8a3e069cb5c8111d56904641cd344593b657
+# Usage: XOR each byte of encrypted.bin with key[i % 32]
+</code></pre>
+<p>From this information, it was clear that <code>encrypted.bin</code> needed to be decrypted using a 32-byte repeating XOR key. Each byte of the encrypted file had to be XORed with the corresponding byte of the key, looping through the key using modulo indexing.</p>
+<p>After performing the XOR decryption, the output revealed metadata indicating that the content was written in Malbolge:</p>
+<pre><code>Content-Type: text/x-malbolge
+Interpreter: https://zb3.me/malbolge-tools/#interpreter
+Language: Malbolge
+</code></pre>
+<p>This was followed by Malbolge source code:</p>
+<pre><code class="language-malbolge">D'`$##\!&lt;5|jWVT/eRcONp_oJJHHF!3gfBc!?a_{)(xwYon4rqpi/mlkdibaf_%]ba`_XWVz=YRQPOsSRQ3ONGkKD,BAe(DCBA@?&gt;7[5432V6v.3,P*).-&amp;Jk)&quot;!&amp;}C#cy~wv&lt;zyxZpotm3qSi/gOkd*KJ`ed]\&quot;`Y^]\[TxRQVOTSLpPONMLEiIH*)?&gt;bB$@987[Z:38765.Rsr*/.-&amp;%$#G'~f$#z@~}|{t:[wvonm3kSonmlkdihg`&amp;GFbaZ~^@VUTYRQPtNMLKPImGFKJCBf)E&gt;bB;@?&gt;7[5432Vw/43,POp.'&amp;+*#G!~D1
+</code></pre>
+<p>Using the Malbolge interpreter provided at the decoded URL, the source code was executed. Upon execution, the program produced the final flag:</p>
+<pre><code>BITSCTF{d4mn_y0ur_r34lly_w3n7_7h47_d33p}
+</code></pre>
+<h3>tl;dr</h3>
+<ul>
+<li>Extract <code>SaveMeFromThisHell.zip</code>.</li>
+<li>Analyze <code>Marlboro.jpg</code> with <code>binwalk</code> and discover embedded files.</li>
+<li>Recover <code>smoke.png</code> and <code>encrypted.bin</code> using <code>foremost</code>.</li>
+<li>Inspect <code>smoke.png</code> with <code>exiftool</code> → decode Base64 → obtain Malbolge tools URL.</li>
+<li>Run <code>zsteg</code> on <code>smoke.png</code> → extract 32-byte XOR key.</li>
+<li>XOR-decrypt <code>encrypted.bin</code> using the repeating key.</li>
+<li>Identify the output as Malbolge source code.</li>
+<li>Execute the Malbolge code using the online interpreter.</li>
+<li>Retrieve the flag: BITSCTF{d4mn_y0ur_r34lly_w3n7_7h47_d33p}</li>
+</ul>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="gcw-2026-tidak-terurut-unordered.html"><span>← Previous</span>tidak terurut (Unordered)</a>
+    <a class="wu-pager-link wu-next" href="bits-ctf-2026-nostalgia-trip.html"><span>Next →</span>Nostalgia Trip</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/BITSCTF/forensics/Marlboro.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

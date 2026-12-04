@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Breach | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Silent Breach</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><strong>Q1:</strong> <code>162.252.172.54</code></p>
+<p><img src="assets/rtr-076237bd24.webp" alt="Screenshot 1 from the Silent Breach writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>In the Endpoints statistics, I sorted by the number of bytes sent. Then I matched the result with the constraints in the question.</p>
+<p><strong>Q2:</strong> <code>9b8ffdc8ba2b2caa485cca56a82b2dcbd251f65fb30bc88f0ac3da6704e4d3c6</code></p>
+<p>I checked HTTP and found an interesting request:</p>
+<p><img src="assets/rtr-746b80ed47.webp" alt="Screenshot 2 from the Silent Breach writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><img src="assets/rtr-d306d607ba.webp" alt="Screenshot 3 from the Silent Breach writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>The server's response says <code>content-type: gif</code>. But in TCP Reassembled, the file is actually a PE file. I downloaded it and uploaded it to VirusTotal to get the hash.</p>
+<p><img src="assets/rtr-583e53725c.webp" alt="Screenshot 4 from the Silent Breach writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p><strong>Q3:</strong> <code>Pikabot</code></p>
+<p><img src="assets/rtr-e1b98bde64.webp" alt="Screenshot 5 from the Silent Breach writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p><strong>Q4:</strong> <code>2023–05–19 14:01:21</code></p>
+<p><img src="assets/rtr-7e882ef097.webp" alt="Screenshot 6 from the Silent Breach writeup" width="796" height="212" loading="lazy" decoding="async"></p>
+<p><strong>Q5:</strong> <code>2078, 2222, 32999</code></p>
+<p><img src="assets/rtr-ddc27ec19a.webp" alt="Screenshot 7 from the Silent Breach writeup" width="1002" height="613" loading="lazy" decoding="async"></p>
+<p>I checked the Destination and Ports statistics, then filtered <code>ssl</code>. That gave the ports the malware used.</p>
+<p><strong>Q6:</strong> <code>Pyopneumopericardium</code></p>
+<p>I filtered for IP and port 2078 in self-signed TLS traffic.</p>
+<p><img src="assets/rtr-379a06adc2.webp" alt="Screenshot 8 from the Silent Breach writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>In the packet details, the certificate subject shows the <code>id-at-localityName</code>.</p>
+<p><img src="assets/rtr-c2b9adcecf.webp" alt="Screenshot 9 from the Silent Breach writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Q7:</strong> <code>2023-05-14 08:36:52</code></p>
+<p><img src="assets/rtr-2b691c0719.webp" alt="Screenshot 10 from the Silent Breach writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Still in the packet details, I went to the validity section, where <code>notBefore</code> is listed.</p>
+<p><strong>Q8:</strong> <code>steasteel.net</code></p>
+<p><img src="assets/rtr-927da2e893.webp" alt="Screenshot 11 from the Silent Breach writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>I filtered <code>dns</code>. There were many long, changing subdomains, which is a sign of DNS tunneling. The domain used is <code>steasteel.net</code>.</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="rtr2-2026-shadow-domain.html"><span>← Previous</span>Shadow Domain</a>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-silent-powershell.html"><span>Next →</span>Silent Powershell</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-1/Operation%20Silent%20Breach.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

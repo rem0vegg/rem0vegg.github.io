@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>donut goes brrr | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Reverse writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>donut goes brrr</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Reverse</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>donut spin haha funni also j.co &gt; krispy kreme &amp; dunkin</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{donut_donut}</code>
+<strong>Attachment:</strong> <code>donut.zip</code>
+<strong>Author:</strong> snakebyte</p>
+<p><strong>Solution:</strong></p>
+<p>I ran the program and it showed a spinning ASCII-art donut.</p>
+<p><img src="assets/regen-ba860b921b.webp" alt="Screenshot 1 from the donut goes brrr writeup" width="1200" height="616" loading="lazy" decoding="async"></p>
+<p>Then I ran <code>objdump</code> on the file and found a hex-like string in <code>.rodata</code>:</p>
+<p><img src="assets/regen-0101b6daa4.webp" alt="Screenshot 2 from the donut goes brrr writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Next I decoded the hex:</p>
+<p><img src="assets/regen-2349c88c0b.webp" alt="Screenshot 3 from the donut goes brrr writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p>It looks like a flag format, but scrambled or ciphered. So I decoded it with ROT13:</p>
+<p><img src="assets/regen-171e83d03e.webp" alt="Screenshot 4 from the donut goes brrr writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{mmmm_3d_ascii_d0nut_g0es_brRrRrRr}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-dontth1nkjustpr0mpt.html"><span>← Previous</span>DontTh1nkJustPr0mpt</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-harahettaaa.html"><span>Next →</span>HARAHETTAAA</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/reverse/donut%20goes%20brrr%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

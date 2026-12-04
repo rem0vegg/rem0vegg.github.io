@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Trace | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Threat Trace</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><strong>Q1:</strong> <code>theodore.todtenhaupt@developingdreams.site</code></p>
+<p><img src="assets/rtr-9c23ddf1e7.webp" alt="Screenshot 1 from the Threat Trace writeup" width="1200" height="540" loading="lazy" decoding="async"></p>
+<p><strong>Q2:</strong> <code>2025–1–31</code></p>
+<p><img src="assets/rtr-4a2f604140.webp" alt="Screenshot 2 from the Threat Trace writeup" width="1200" height="489" loading="lazy" decoding="async"></p>
+<p><strong>Q3:</strong> <code>T1583.001</code></p>
+<p><img src="assets/rtr-8a77fb1767.webp" alt="Screenshot 3 from the Threat Trace writeup" width="1200" height="330" loading="lazy" decoding="async"></p>
+<p><strong>Q4:</strong> <code>https://x.com/Develop_Dreams</code></p>
+<p><img src="assets/rtr-a24380b2ba.webp" alt="Screenshot 4 from the Threat Trace writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p><strong>Q5:</strong> <code>T1585.001</code></p>
+<p><img src="assets/rtr-7c5412b69d.webp" alt="Screenshot 5 from the Threat Trace writeup" width="1129" height="288" loading="lazy" decoding="async"></p>
+<p><strong>Q6:</strong> <code>DeTankWar</code></p>
+<p><img src="assets/rtr-88e1872084.webp" alt="Screenshot 6 from the Threat Trace writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p><strong>Q7:</strong> <code>56554117d96d12bd3504ebef2a8f28e790dd1fe583c33ad58ccbf614313ead8c</code></p>
+<p>I downloaded the zip file from the Wayback Machine, then unzipped it with the password given in the email: <code>DTWBETA2025</code>.</p>
+<p><img src="assets/rtr-dade105c50.webp" alt="Screenshot 7 from the Threat Trace writeup" width="1200" height="602" loading="lazy" decoding="async"></p>
+<p><strong>Q8:</strong> <code>T1608.001</code></p>
+<p><img src="assets/rtr-fc1c5c2588.webp" alt="Screenshot 8 from the Threat Trace writeup" width="1124" height="665" loading="lazy" decoding="async"></p>
+<p><strong>Q9:</strong> <code>Moonstone Sleet</code></p>
+<p><img src="assets/rtr-84cd720668.webp" alt="Screenshot 9 from the Threat Trace writeup" width="1200" height="603" loading="lazy" decoding="async"></p>
+<p><strong>Q10:</strong> <code>North Korea</code></p>
+<p>A VirusTotal community user had already written a Threat Intel report for the Q9 image.</p>
+<p><strong>Q11:</strong> <code>PuTTY</code></p>
+<p><img src="assets/rtr-0afcfe0662.webp" alt="Screenshot 10 from the Threat Trace writeup" width="1108" height="713" loading="lazy" decoding="async"></p>
+<p><strong>Q12:</strong> <code>T1195.002</code></p>
+<p><img src="assets/rtr-c1c8592b04.webp" alt="Screenshot 11 from the Threat Trace writeup" width="1200" height="601" loading="lazy" decoding="async"></p>
+<p>Reference: https://attack.mitre.org/groups/G1036/</p>
+<p><strong>Q13:</strong> <code>npm</code></p>
+<p>The Q11 image shows that Moonstone Sleet infected npm after its first attack on PuTTY.</p>
+<p><strong>Q14:</strong> <code>harthat-hash v1.3.3</code></p>
+<p><img src="assets/rtr-d20fc85a3d.webp" alt="Screenshot 12 from the Threat Trace writeup" width="1143" height="527" loading="lazy" decoding="async"></p>
+<p><strong>Q15:</strong> <code>142.111.77.196</code></p>
+<p><img src="assets/rtr-9ab3943b0b.webp" alt="Screenshot 13 from the Threat Trace writeup" width="1200" height="601" loading="lazy" decoding="async"></p>
+<p>Reference: https://rewterz.com/threat-advisory/north-korean-threat-actors-propagate-malicious-js-packages-to-npm-registry-active-iocs</p>
+<p><strong>Q16:</strong> <code>T1218.011</code></p>
+<p><img src="assets/rtr-b08871e997.webp" alt="Screenshot 14 from the Threat Trace writeup" width="1188" height="438" loading="lazy" decoding="async"></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="rtr2-2026-silent-powershell.html"><span>← Previous</span>Silent Powershell</a>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-trojan-hunt-2.html"><span>Next →</span>Trojan Hunt 2</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-2/Operation%20Threat%20Trace.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

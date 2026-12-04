@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lagi dengerin lagu apa mas? | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>lagi dengerin lagu apa mas?</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">medium</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>The guy is listening to music through his old, broken Bluetooth earbuds. I captured the traffic. Can you help find out what song he is actually listening to?</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{artist_songname}</code>
+Examples: <code>PETIR{Radiohead_Creep}</code> | <code>PETIR{Tame Impala_The Less I Know The Better}</code>
+<em>Note: If you already have the song but don't know the artist, pc the author.</em></p>
+<p><strong>Attachment:</strong> <code>whatSong.pcapng</code>
+<strong>Author:</strong> wavess</p>
+<p><strong>Solution:</strong></p>
+<p>I analyzed the <code>.pcapng</code> with <code>capinfos</code>:</p>
+<p><img src="assets/regen-2234dfee2e.webp" alt="Screenshot 1 from the lagi dengerin lagu apa mas? writeup" width="1079" height="860" loading="lazy" decoding="async"></p>
+<p><code>whatSong.pcapng</code> is a merge of 2 pcap files, with 2 interfaces: Bluetooth and Ethernet.</p>
+<p><img src="assets/regen-dc7dd13411.webp" alt="Screenshot 2 from the lagi dengerin lagu apa mas? writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>With help from AI, I looked at the payload bytes of each packet and found SBC audio data (Bluetooth's audio codec) in the stream. Byte <code>0x9c</code> is the sync word, and <code>0x34</code> means bitpool = 52. But Bluetooth frames do not always line up with SBC frames. The start of a packet's payload may be in the middle of an SBC frame, not at its header. So I could not check each packet alone and expect the first byte to be <code>0x9c</code>.</p>
+<p>The fix: remove the first 9 transport header bytes from each packet, then join all ACL payloads into one continuous stream. Next, find the right start offset by scanning for candidate <code>0x9c</code> bytes, parsing the SBC header, and computing the frame length. The valid header gives 44.1 kHz, stereo, 16 blocks, 8 subbands, loudness, and bitpool 52, so one SBC frame is 116 bytes. The correct offset is confirmed when valid frames keep appearing every 116 bytes. This way the stream lines up with the real SBC boundaries.</p>
+<p>Then I asked AI to write the script:</p>
+<pre><code class="language-javascript">&quot;use strict&quot;;
+const fs = require(&quot;node:fs&quot;);
+const path = require(&quot;node:path&quot;);
+const childProcess = require(&quot;node:child_process&quot;);
+
+const LINKTYPE_BLUETOOTH_H4_LINUX = 201;
+const BLOCK_TYPE_SECTION_HEADER = 0x0a0d0d0a;
+const BLOCK_TYPE_INTERFACE_DESC = 0x00000001;
+const BLOCK_TYPE_ENHANCED_PACKET = 0x00000006;
+const HCI_ACL_PACKET_TYPE = 0x02;
+// Per-packet transport header before the actual ACL payload:
+// [4-byte Linux monitor pseudo-header][1-byte H4 packet type][4-byte ACL header]
+const TRANSPORT_HEADER_LEN = 9;
+
+function usage() {
+  console.log(`Usage:
+  node extract_sbc_from_pcapng.js &lt;capture.pcapng&gt; [options]
+
+Options:
+  --out-dir &lt;dir&gt;       Output directory (default: current directory)
+  --prefix &lt;name&gt;       Output filename prefix (default: input basename)
+  --interface &lt;id&gt;      Force interface id instead of auto-selecting linktype 201
+  --ffmpeg &lt;path&gt;       ffmpeg binary for WAV decode (default: ffmpeg)
+  --no-decode           Only write .sbc and .json
+  -h, --help            Show this help
+`);
+}
+
+function fail(message) {
+  console.error(`[-] ${message}`);
+  process.exit(1);
+}
+
+function parseArgs(argv) {
+  const opts = {
+    input: null,
+    outDir: process.cwd(),
+    prefix: null,
+    interfaceId: null,
+    ffmpeg: &quot;ffmpeg&quot;,
+    decode: true,
+  };
+
+  for (let i = 0; i &lt; argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === &quot;-h&quot; || arg === &quot;--help&quot;) {
+      usage();
+      process.exit(0);
+    } else if (arg === &quot;--out-dir&quot;) {
+      opts.outDir = argv[++i];
+      if (!opts.outDir) fail(&quot;Missing value for --out-dir&quot;);
+    } else if (arg === &quot;--prefix&quot;) {
+      opts.prefix = argv[++i];
+      if (!opts.prefix) fail(&quot;Missing value for --prefix&quot;);
+    } else if (arg === &quot;--interface&quot;) {
+      const raw = argv[++i];
+      if (!raw || !/^\d+$/.test(raw)) fail(&quot;Invalid value for --interface&quot;);
+      opts.interfaceId = Number(raw);
+    } else if (arg === &quot;--ffmpeg&quot;) {
+      opts.ffmpeg = argv[++i];
+      if (!opts.ffmpeg) fail(&quot;Missing value for --ffmpeg&quot;);
+    } else if (arg === &quot;--no-decode&quot;) {
+      opts.decode = false;
+    } else if (arg.startsWith(&quot;--&quot;)) {
+      fail(`Unknown option: ${arg}`);
+    } else if (opts.input === null) {
+      opts.input = arg;
+    } else {
+      fail(`Unexpected extra positional argument: ${arg}`);
+    }
+  }
+
+  if (!opts.input) {
+    usage();
+    process.exit(2);
+  }
+
+  if (!opts.prefix) {
+    opts.prefix = path.basename(opts.input, path.extname(opts.input));
+  }
+
+  return opts;
+}
+
+function parsePcapng(buffer) {
+  if (buffer.length &lt; 28) fail(&quot;Input too small to be a valid pcapng&quot;);
+
+  const byteOrderMagic = buffer.readUInt32LE(8);
+  if (byteOrderMagic !== 0x1a2b3c4d) {
+    fail(&quot;This script only supports little-endian pcapng&quot;);
+  }
+
+  const interfaces = [];
+  const packets = [];
+  const packetCounts = new Map();
+
+  let offset = 0;
+  while (offset + 12 &lt;= buffer.length) {
+    const blockType = buffer.readUInt32LE(offset);
+    const blockLen = buffer.readUInt32LE(offset + 4);
+    if (blockLen &lt; 12 || offset + blockLen &gt; buffer.length) {
+      fail(`Corrupt pcapng block at offset ${offset}`);
+    }
+
+    const bodyStart = offset + 8;
+    const bodyEnd = offset + blockLen - 4;
+    const tailLen = buffer.readUInt32LE(bodyEnd);
+    if (tailLen !== blockLen) {
+      fail(`Mismatched trailing block length at offset ${offset}`);
+    }
+
+    if (blockType === BLOCK_TYPE_SECTION_HEADER) {
+      // Already checked the byte-order magic above.
+    } else if (blockType === BLOCK_TYPE_INTERFACE_DESC) {
+      const linkType = buffer.readUInt16LE(bodyStart);
+      const snapLen = buffer.readUInt32LE(bodyStart + 4);
+      interfaces.push({ id: interfaces.length, linkType, snapLen });
+    } else if (blockType === BLOCK_TYPE_ENHANCED_PACKET) {
+      const interfaceId = buffer.readUInt32LE(bodyStart);
+      const capturedLen = buffer.readUInt32LE(bodyStart + 12);
+      const packetStart = bodyStart + 20;
+      const packetEnd = packetStart + capturedLen;
+      if (packetEnd &lt;= bodyEnd) {
+        packets.push({
+          interfaceId,
+          data: buffer.subarray(packetStart, packetEnd),
+        });
+        packetCounts.set(interfaceId, (packetCounts.get(interfaceId) || 0) + 1);
+      }
+    }
+
+    offset += blockLen;
+  }
+
+  return { interfaces, packets, packetCounts };
+}
+
+function chooseInterface(parsed, forcedId) {
+  if (forcedId !== null) {
+    const found = parsed.interfaces.find((iface) =&gt; iface.id === forcedId);
+    if (!found) fail(`Interface id ${forcedId} not found`);
+    return found;
+  }
+
+  const iface = parsed.interfaces.find((entry) =&gt; entry.linkType === LINKTYPE_BLUETOOTH_H4_LINUX);
+  if (!iface) fail(`No interface with linktype ${LINKTYPE_BLUETOOTH_H4_LINUX} found`);
+  return iface;
+}
+
+function extractAclPayloadStream(parsed, ifaceId) {
+  const chunks = [];
+  const stats = {
+    totalPacketsOnInterface: 0,
+    keptAclPackets: 0,
+    skippedShortPackets: 0,
+    skippedNonAclPackets: 0,
+    payloadLengths: new Map(),
+  };
+
+  for (const packet of parsed.packets) {
+    if (packet.interfaceId !== ifaceId) continue;
+    stats.totalPacketsOnInterface += 1;
+
+    if (packet.data.length &lt; TRANSPORT_HEADER_LEN) {
+      stats.skippedShortPackets += 1;
+      continue;
+    }
+
+    // Byte 4 is the H4 packet type.
+    if (packet.data[4] !== HCI_ACL_PACKET_TYPE) {
+      stats.skippedNonAclPackets += 1;
+      continue;
+    }
+
+    // ACL payload length lives in the ACL header at bytes 7..8 (little-endian).
+    const declaredAclLen = packet.data.readUInt16LE(7);
+    const availableLen = packet.data.length - TRANSPORT_HEADER_LEN;
+    const payloadLen = Math.min(declaredAclLen, availableLen);
+    const payload = packet.data.subarray(TRANSPORT_HEADER_LEN, TRANSPORT_HEADER_LEN + payloadLen);
+
+    chunks.push(payload);
+    stats.keptAclPackets += 1;
+    stats.payloadLengths.set(payloadLen, (stats.payloadLengths.get(payloadLen) || 0) + 1);
+  }
+
+  if (!chunks.length) fail(&quot;No ACL payloads were extracted&quot;);
+  return { stream: Buffer.concat(chunks), stats };
+}
+
+function parseSbcHeader(buffer, offset) {
+  if (offset + 4 &gt; buffer.length) return null;
+  if (buffer[offset] !== 0x9c) return null;
+
+  const headerByte = buffer[offset + 1];
+  const bitpool = buffer[offset + 2];
+
+  const sampleRate = [16000, 32000, 44100, 48000][(headerByte &gt;&gt; 6) &amp; 0x03];
+  const blocks = [4, 8, 12, 16][(headerByte &gt;&gt; 4) &amp; 0x03];
+  const channelModeIdx = (headerByte &gt;&gt; 2) &amp; 0x03;
+  const channelMode = [&quot;mono&quot;, &quot;dual_channel&quot;, &quot;stereo&quot;, &quot;joint_stereo&quot;][channelModeIdx];
+  const channels = channelModeIdx === 0 ? 1 : 2;
+  const allocationMethod = (headerByte &amp; 0x02) ? &quot;snr&quot; : &quot;loudness&quot;;
+  const subbands = (headerByte &amp; 0x01) ? 8 : 4;
+
+  let frameLength = 4 + (4 * subbands * channels) / 8;
+  if (channelMode === &quot;mono&quot; || channelMode === &quot;dual_channel&quot;) {
+    frameLength += Math.ceil((blocks * channels * bitpool) / 8);
+  } else if (channelMode === &quot;stereo&quot;) {
+    frameLength += Math.ceil((blocks * bitpool) / 8);
+  } else {
+    frameLength += Math.ceil((subbands + blocks * bitpool) / 8);
+  }
+
+  if (frameLength &lt;= 4 || offset + frameLength &gt; buffer.length) return null;
+
+  return {
+    offset,
+    sampleRate,
+    blocks,
+    channelMode,
+    channels,
+    allocationMethod,
+    subbands,
+    bitpool,
+    frameLength,
+    samplesPerFrame: blocks * subbands,
+  };
+}
+
+function scoreAlignment(buffer, offset) {
+  const first = parseSbcHeader(buffer, offset);
+  if (!first) {
+    return {
+      startOffset: offset,
+      frameCount: 0,
+      bytesConsumed: 0,
+      header: null,
+    };
+  }
+
+  let cursor = offset;
+  let frameCount = 0;
+  while (cursor &lt; buffer.length) {
+    const header = parseSbcHeader(buffer, cursor);
+    if (!header) break;
+    frameCount += 1;
+    cursor += header.frameLength;
+  }
+
+  return {
+    startOffset: offset,
+    frameCount,
+    bytesConsumed: cursor - offset,
+    header: first,
+  };
+}
+
+function findBestAlignment(buffer) {
+  // We scan a small prefix because the true stream boundary is usually near the start.
+  const searchLimit = Math.min(buffer.length, 4096);
+  let best = null;
+
+  for (let i = 0; i &lt; searchLimit; i += 1) {
+    if (buffer[i] !== 0x9c) continue;
+    const candidate = scoreAlignment(buffer, i);
+    if (
+      !best ||
+      candidate.frameCount &gt; best.frameCount ||
+      (candidate.frameCount === best.frameCount &amp;&amp;
+        candidate.bytesConsumed &gt; best.bytesConsumed)
+    ) {
+      best = candidate;
+    }
+  }
+
+  if (!best || !best.header || best.frameCount === 0) {
+    fail(&quot;Could not find a valid SBC alignment&quot;);
+  }
+
+  return best;
+}
+
+function mapToObject(map) {
+  return Object.fromEntries([...map.entries()].sort((a, b) =&gt; Number(a[0]) - Number(b[0])));
+}
+
+function maybeDecodeWav(ffmpeg, sbcPath, wavPath) {
+  const result = childProcess.spawnSync(
+    ffmpeg,
+    [&quot;-hide_banner&quot;, &quot;-y&quot;, &quot;-f&quot;, &quot;sbc&quot;, &quot;-i&quot;, sbcPath, wavPath],
+    { stdio: &quot;inherit&quot; }
+  );
+
+  if (result.error &amp;&amp; result.error.code === &quot;ENOENT&quot;) {
+    console.warn(`[!] ffmpeg not found at ${ffmpeg}. Skipping WAV decode.`);
+    return false;
+  }
+  if (result.error) fail(`Failed to start ffmpeg: ${result.error.message}`);
+  if (result.status !== 0) fail(`ffmpeg exited with status ${result.status}`);
+  return true;
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  if (!fs.existsSync(opts.input)) fail(`Input file not found: ${opts.input}`);
+
+  const inputBuffer = fs.readFileSync(opts.input);
+  const parsed = parsePcapng(inputBuffer);
+  const iface = chooseInterface(parsed, opts.interfaceId);
+  const extracted = extractAclPayloadStream(parsed, iface.id);
+  const alignment = findBestAlignment(extracted.stream);
+
+  const alignedStream = extracted.stream.subarray(
+    alignment.startOffset,
+    alignment.startOffset + alignment.bytesConsumed
+  );
+
+  const outDir = path.resolve(opts.outDir);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const sbcPath = path.join(outDir, `${opts.prefix}_aligned.sbc`);
+  const wavPath = path.join(outDir, `${opts.prefix}_aligned.wav`);
+  const jsonPath = path.join(outDir, `${opts.prefix}_aligned.json`);
+
+  fs.writeFileSync(sbcPath, alignedStream);
+
+  const durationSeconds =
+    alignment.frameCount * (alignment.header.samplesPerFrame / alignment.header.sampleRate);
+
+  const summary = {
+    inputPath: path.resolve(opts.input),
+    selectedInterface: {
+      id: iface.id,
+      linkType: iface.linkType,
+      packetCount: parsed.packetCounts.get(iface.id) || 0,
+    },
+    extraction: {
+      transportHeaderBytesStrippedPerPacket: TRANSPORT_HEADER_LEN,
+      totalPacketsOnInterface: extracted.stats.totalPacketsOnInterface,
+      keptAclPackets: extracted.stats.keptAclPackets,
+      skippedShortPackets: extracted.stats.skippedShortPackets,
+      skippedNonAclPackets: extracted.stats.skippedNonAclPackets,
+      payloadLengths: mapToObject(extracted.stats.payloadLengths),
+      concatenatedBytes: extracted.stream.length,
+    },
+    alignment: {
+      offset: alignment.startOffset,
+      validFrameCount: alignment.frameCount,
+      bytesWritten: alignedStream.length,
+    },
+    sbc: {
+      sampleRate: alignment.header.sampleRate,
+      channelMode: alignment.header.channelMode,
+      channels: alignment.header.channels,
+      blocks: alignment.header.blocks,
+      subbands: alignment.header.subbands,
+      allocationMethod: alignment.header.allocationMethod,
+      bitpool: alignment.header.bitpool,
+      frameLength: alignment.header.frameLength,
+      samplesPerFrame: alignment.header.samplesPerFrame,
+      durationSeconds,
+    },
+    outputs: {
+      sbcPath,
+      wavPath: opts.decode ? wavPath : null,
+      jsonPath,
+    },
+  };
+
+  fs.writeFileSync(jsonPath, `${JSON.stringify(summary, null, 2)}\n`);
+
+  console.log(`[+] Bluetooth interface: id=${iface.id}, linktype=${iface.linkType}`);
+  console.log(`[+] Concatenated ACL payloads: ${extracted.stream.length} bytes from ${extracted.stats.keptAclPackets} packets`);
+  console.log(`[+] Best SBC alignment: offset=${alignment.startOffset}, frames=${alignment.frameCount}, frame_len=${alignment.header.frameLength}`);
+  console.log(`[+] Wrote SBC stream: ${sbcPath}`);
+  console.log(`[+] Wrote summary: ${jsonPath}`);
+
+  if (opts.decode) {
+    if (maybeDecodeWav(opts.ffmpeg, sbcPath, wavPath)) {
+      console.log(`[+] Wrote WAV audio: ${wavPath}`);
+    }
+  } else {
+    console.log(&quot;[+] WAV decode skipped (--no-decode)&quot;);
+  }
+}
+
+main();
+</code></pre>
+<p><strong>Flag:</strong> <code>PETIR{The Strokes_The Adults Are Talking}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-kocak-geming.html"><span>← Previous</span>Kocak geming</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-mamat-gunshop.html"><span>Next →</span>Mamat Gunshop</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/lagi%20dengerin%20lagu%20apa%20mas%20-%20medium.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

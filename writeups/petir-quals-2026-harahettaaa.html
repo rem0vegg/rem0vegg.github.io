@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARAHETTAAA | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Reverse writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>HARAHETTAAA</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Reverse</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>Welcome to PETIR Regen 2026, fellow reverser! Let's start your journey with a baby-level assembly analysis, please solve this quickly because gengi is tired :3</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{laper(47)}</code>
+<strong>Attachment:</strong> <code>laper.asm</code>
+<strong>Author:</strong> gengi</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-asm">laper(int):
+sub sp, sp, #16
+str w0, [sp, #12] // save input to stack
+ldr w8, [sp, #12] // load register value to w8
+subs w8, w8, #42 // w8 = input - 42
+add w8, w8, #2 // w8 = w8 + 2
+lsl w0, w8, #1 // w0 = w8 * 2
+add sp, sp, #16
+ret
+</code></pre>
+<p>Written as a math function:</p>
+<p><code>laper(x) = (x - 40) * 2</code>
+<code>laper(47) = (47 - 40) * 2</code></p>
+<p><strong>Flag:</strong> <code>PETIR{14}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-donut-goes-brrr.html"><span>← Previous</span>donut goes brrr</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-howl-s-cat.html"><span>Next →</span>Howl&#x27;s Cat</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/reverse/HARAHETTAAA%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Bucket | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Incident Response writeup from RISE THE RANGER 2 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">RISE THE RANGER 2 · 2026</p>
+    <h1>Open Bucket</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>There were many logs, so I merged all the JSON logs into one file. Then I filtered the combined file with <code>jq</code>.</p>
+<p><strong>Q1:</strong> <code>54.242.59.197</code></p>
+<p><img src="assets/rtr-a8a8b4d1ef.webp" alt="Screenshot 1 from the Open Bucket writeup" width="1200" height="133" loading="lazy" decoding="async"></p>
+<p>First I filtered <code>sourceIPAddress</code> for suspicious events like <code>GetObject</code>, <code>CopyObject</code>, <code>PutUserPolicy</code>, and <code>CreateAccessKey</code>. Then I matched the output to the redacted constraints in the question.</p>
+<p><strong>Q2:</strong> <code>2023-11-02T14:52:03Z,prod-EC2-readonly_accessKeys.csv,anonymous</code></p>
+<p><img src="assets/rtr-27cfe143d8.webp" alt="Screenshot 2 from the Open Bucket writeup" width="1200" height="319" loading="lazy" decoding="async"></p>
+<p>From the IP in Q1, I filtered which object was accessed, which user did it, and the timestamp, as the question asked. Tricky part: the account ID in the answer comes from <code>userIdentity.accountId</code>, not <code>recipientAccountId</code>. So the value is <code>anonymous</code>. Then I matched the output to the redacted constraints again.</p>
+<p><strong>Q3:</strong> <code>7</code></p>
+<p><img src="assets/rtr-e6ca91e15f.webp" alt="Screenshot 3 from the Open Bucket writeup" width="1200" height="346" loading="lazy" decoding="async"></p>
+<p>I already had the IP and object. Now I just filtered the <code>*_accessKeys.csv</code> that was downloaded, and counted the lines with <code>wc -l</code>.</p>
+<p><strong>Q4:</strong> <code>instance-state-name:running</code></p>
+<p><img src="assets/rtr-22cbdb89dc.webp" alt="Screenshot 4 from the Open Bucket writeup" width="1200" height="115" loading="lazy" decoding="async"></p>
+<p>For Q4, the question asks about EC2 filters, so I looked for EC2 events from the threat actor's IP. I focused on <code>DescribeInstances</code>, because that is the command usually used to enumerate instances.</p>
+<p><strong>Q5:</strong> <code>42</code></p>
+<p><img src="assets/rtr-d2a7e37e2d.webp" alt="Screenshot 5 from the Open Bucket writeup" width="1200" height="241" loading="lazy" decoding="async"></p>
+<p>For Q5, I first found when the threat actor finally succeeded at privilege escalation. The success shows up as a <code>CreateAccessKey</code> event for user <code>forela-admin</code>.</p>
+<p>From that, I got the success timestamp. Then I counted the failed events from the threat actor's IP before that timestamp. A failed event has an <code>errorCode</code> or <code>errorMessage</code>.</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="rtr2-2026-network-sentinel.html"><span>← Previous</span>Network Sentinel</a>
+    <a class="wu-pager-link wu-next" href="rtr2-2026-shadow-domain.html"><span>Next →</span>Shadow Domain</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/RISETHERANGER2/stage-1/Operation%20Open%20Bucket.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

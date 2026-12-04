@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>durja otw magang | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from ITFEST 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">ITFEST · 2026</p>
+    <h1>durja otw magang</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>Given <code>chall.img</code>.</p>
+<p>I started with Autopsy and found an encrypted drive:</p>
+<p><img src="assets/itfest-f7fe079a67.webp" alt="Screenshot 1 from the durja otw magang writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>Then I extracted the drive image:</p>
+<p><img src="assets/itfest-476ca9df30.webp" alt="Screenshot 2 from the durja otw magang writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Next I checked the logs in <code>/var/log</code>. <code>dpkg.log</code> shows that <code>cryptsetup</code> was installed at <code>2026-08-04 16:35:44</code>.</p>
+<p><img src="assets/itfest-854c876efc.webp" alt="Screenshot 3 from the durja otw magang writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>I checked other folders like <code>home</code>, <code>mnt</code>, and <code>tmp</code>, but found nothing. In <code>/root</code> there is a hidden file named <code>.m</code>, with a timestamp not long after <code>cryptsetup</code> was installed. I extracted it.</p>
+<p>Because I am bad at reverse engineering, I gave <code>.m</code> to Claude (sorry admin, I forgot to put it in the CTF): https://claude.ai/share/816cfb39-712c-4374-8849-81b29d8d9a9f</p>
+<p>The Claude chat explains what the program does. The main thing I needed was the passphrase to decrypt the encrypted drive.</p>
+<p>When I tried the passphrase from Claude, it failed:</p>
+<p><img src="assets/itfest-a7b0da4adb.webp" alt="Screenshot 4 from the durja otw magang writeup" width="1200" height="592" loading="lazy" decoding="async"></p>
+<p>After re-checking the flow and logic, I searched Autopsy for the strings <code>stolen</code> and <code>.mnt</code>. Both point to the same file: <code>syslog</code>.</p>
+<p><img src="assets/itfest-b304e449b3.webp" alt="Screenshot 5 from the durja otw magang writeup" width="1099" height="921" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-8247065af1.webp" alt="Screenshot 6 from the durja otw magang writeup" width="1200" height="904" loading="lazy" decoding="async"></p>
+<p>I extracted it and analyzed the file:</p>
+<p><img src="assets/itfest-7ddd0ea673.webp" alt="Screenshot 7 from the durja otw magang writeup" width="634" height="243" loading="lazy" decoding="async"></p>
+<p>It turned out that this is not the real syslog.</p>
+<p><img src="assets/itfest-cfee066ae6.webp" alt="Screenshot 8 from the durja otw magang writeup" width="526" height="357" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-5ec44b7f13.webp" alt="Screenshot 9 from the durja otw magang writeup" width="792" height="401" loading="lazy" decoding="async"></p>
+<p>The header has a fake log, but after it there is an ELF Core Dump signature. So I extracted that part as a file.</p>
+<p><img src="assets/itfest-05d0dd4a66.webp" alt="Screenshot 10 from the durja otw magang writeup" width="912" height="444" loading="lazy" decoding="async"></p>
+<p>The BuildID matches. Then I checked the key array offsets from <code>.m</code> against this ELF file:</p>
+<p><img src="assets/itfest-638833e862.webp" alt="Screenshot 11 from the durja otw magang writeup" width="634" height="112" loading="lazy" decoding="async"></p>
+<p>Array B is similar but differs at the end. Array A is no longer 0.</p>
+<p><img src="assets/itfest-84082ffa1e.webp" alt="Screenshot 12 from the durja otw magang writeup" width="1200" height="592" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-14925fe8fa.webp" alt="Screenshot 13 from the durja otw magang writeup" width="873" height="181" loading="lazy" decoding="async"></p>
+<p>After I got the key, I tested opening the encrypted partition:</p>
+<p><img src="assets/itfest-ab23c25a1f.webp" alt="Screenshot 14 from the durja otw magang writeup" width="916" height="58" loading="lazy" decoding="async"></p>
+<p>The key was correct. I mounted the partition and got the flag:</p>
+<p><img src="assets/itfest-5e75329e7f.webp" alt="Screenshot 15 from the durja otw magang writeup" width="1196" height="617" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>ITFest2026{sec_eng_bravo_4th_place_lmitd_top_1_region_cbc_rev_role_olivia_big_congratulations_top_solver}</code></p>
+<p>https://claude.ai/share/816cfb39-712c-4374-8849-81b29d8d9a9f</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-wave-to-the-camera.html"><span>← Previous</span>wave to the camera</a>
+    <a class="wu-pager-link wu-next" href="itfest-2026-petani-durrr.html"><span>Next →</span>Petani Durrr</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/ITFEST2026/forensics/durja%20otw%20magang.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
