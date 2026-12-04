@@ -1061,7 +1061,7 @@ body::before {
 .wu-sort select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .wu-sort option { background: var(--bg-2); color: var(--fg); text-transform: none; }
 
-.wu-page { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 96px; }
+.wu-page { padding-top: calc(var(--nav-h) + 56px); padding-bottom: 96px; container-type: inline-size; }
 .wu-back a {
   font: 500 12px/1 var(--mono);
   letter-spacing: 0.06em;
@@ -1097,7 +1097,10 @@ body::before {
   font-size: 0.88em;
   color: var(--fg);
 }
+/* Code blocks: widen past the 60ch text column to the full page column (measured: ~1% of lines wrap at 992px),
+   and wrap long lines instead of scrolling sideways. Mobile drops to 12px (40 chars/line, smallest comfortable size). */
 .wu-body pre {
+  width: min(100cqw, 992px);
   margin: 1.2em 0;
   padding: 16px 18px;
   border: 1px solid var(--line);
@@ -1106,8 +1109,14 @@ body::before {
   overflow-x: auto;
   font-size: 13.5px;
   line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
 }
-.wu-body pre code { padding: 0; background: none; font-size: inherit; }
+.wu-body pre code { padding: 0; background: none; font-size: inherit; white-space: inherit; }
+@media (max-width: 600px) {
+  .wu-body pre { font-size: 12px; }
+}
 .wu-body img {
   display: block;
   width: 100%;
