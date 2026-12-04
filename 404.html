@@ -3,20 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Gregorius Ramothy</title>
+<title>404 | Gregorius Ramothy</title>
+<meta name="theme-color" content="#14213d">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14213d;color:#f3eee3;font-family:"EB Garamond",Garamond,"Times New Roman",serif;text-align:center}
-a{color:#c4a96e}
-h1{font-weight:400;font-size:48px}
-p{margin-top:16px;font-size:20px;color:#d9d3c4}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#14213d;color:#d6d0c1;font-family:"Inter",ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.6;text-align:center}
+main{max-width:420px}
+.code{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:clamp(96px,18vw,152px);font-weight:400;letter-spacing:-0.02em;line-height:.9;color:#c4a96e}
+h1{margin:18px 0 0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:36px;font-weight:400;letter-spacing:-0.01em;color:#f3eee3}
+p{margin:10px 0 0;font-size:15px;color:#8d97ab}
+a.btn{display:inline-block;margin-top:28px;padding:12px 18px;border:1px solid rgba(243,238,227,.22);color:#f3eee3;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+a.btn:hover{border-color:#c4a96e;color:#c4a96e}
 </style>
 </head>
 <body>
-<div>
-  <h1>404</h1>
-  <p>Page not found. <a href="/">Back to portfolio</a></p>
-</div>
+<main>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Page not found</h1>
+  <p>The page you're looking for doesn't exist or has moved.</p>
+  <a class="btn" href="/">Back to portfolio</a>
+</main>
 </body>
 </html>
