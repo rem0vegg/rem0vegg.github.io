@@ -3,21 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gregorius Ramothy — Portfolio</title>
-<meta name="description" content="Cybersecurity student at BINUS University focused on blue team operations: digital forensics, incident response, and threat hunting.">
-<meta name="theme-color" content="#14213D">
+<title>Gregorius Ramothy | Cybersecurity Student</title>
+<meta name="description" content="Cybersecurity student at BINUS University. Mostly blue team, especially digital forensics.">
+<meta name="theme-color" content="#14213d">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gregorius Ramothy Lumban Raja — Portfolio">
-<meta property="og:description" content="Cybersecurity student focused on digital forensics, incident response, and threat hunting.">
+<meta property="og:title" content="Gregorius Ramothy Lumban Raja | Cybersecurity Student">
+<meta property="og:description" content="Mostly blue team, especially digital forensics.">
 <meta property="og:image" content="https://rem0vegg.github.io/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/eb-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add("js");</script>
 <script src="assets/js/main.js" defer></script>
@@ -25,11 +23,12 @@
 <body>
 
 <a class="skip-link" href="#experience">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="site-nav" aria-label="Primary">
-  <div class="wrap">
-    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
     </button>
     <div class="links" id="nav-links">
       <a href="#experience">Experience</a>
@@ -42,62 +41,73 @@
 
 <main>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
+    <div class="hero-copy">
+    <p class="kicker">Cybersecurity Student</p>
     <h1>Gregorius<br><em>Ramothy.</em></h1>
-    <p class="lead">Cybersecurity student at BINUS University with a focus on blue team operations. Most of my work centers on digital forensics, incident response, and threat hunting, from investigating endpoint and network evidence to designing CTF challenges that test the same skills.</p>
+    <p class="lead">Mostly blue team. <strong>Digital forensics</strong> is where I go deepest.</p>
+
+    <dl class="hero-stats">
+      <div><dt>Top 1%</dt><dd>CyberDefenders</dd></div>
+      <div><dt>1st</dt><dd>RTR2 Qualifier</dd></div>
+      <div><dt>6th</dt><dd>ITFEST 2026 Final</dd></div>
+      <div><dt>CCD L1</dt><dd>Certified</dd></div>
+    </dl>
+    </div>
   </div>
 </header>
 
 <section id="experience">
-  <div class="wrap two">
-    <div class="reveal">
-      <p class="label">01 — Experience</p>
+  <div class="wrap grid-2">
+    <div class="sticky-head reveal">
+      <p class="label">01 · Experience</p>
       <h2>Journey</h2>
     </div>
-    <div>
-      <div class="exp reveal">
-        <div class="period">May 2026 — Present</div>
+    <ol class="timeline">
+      <li class="exp reveal">
+        <span class="period">Nov 2026 · Present</span>
         <div>
-          <h3>Apprentice</h3>
-          <div class="org">PETIR Cyber Security</div>
+          <div class="exp-head">
+            <img class="exp-logo" src="assets/img/petir.webp" data-svg="assets/img/petir.svg" data-fx="draw" width="364" height="480" alt="PETIR Cyber Security lightning logo" loading="lazy" decoding="async">
+            <div>
+              <h3>Member</h3>
+              <p class="org">PETIR Cyber Security</p>
+            </div>
+          </div>
           <ul>
-            <li>Competed in national and international CTF events as a member of BINUS University's competitive CTF team, focusing on digital forensics challenges.</li>
-            <li>Benchmarked and validated forensic CTF challenges before public release, testing solvability and difficulty from a competitor's perspective.</li>
-            <li>Trained weekly with teammates on forensic and blue-team CTF challenges.</li>
+            <li>Competes in national and international CTFs, forensics track.</li>
+            <li>Validates forensic challenges before release.</li>
+            <li>Weekly blue-team and forensic training.</li>
           </ul>
         </div>
-      </div>
-      <div class="exp reveal">
-        <div class="period">Feb 2025 — Present</div>
+      </li>
+      <li class="exp reveal">
+        <span class="period">Feb 2025 · Present</span>
         <div>
-          <h3>Research and Development</h3>
-          <div class="org">Cyber Security Community</div>
+          <div class="exp-head">
+            <img class="exp-logo" src="assets/img/csc-logo.webp" data-svg="assets/img/csc-logo.svg" data-fx="draw" width="478" height="480" alt="CSC (Cyber Security Community) shield logo" loading="lazy" decoding="async">
+            <div>
+              <h3>Research and Development</h3>
+              <p class="org">Cyber Security Community</p>
+            </div>
+          </div>
           <ul>
-            <li>Designed a multi-stage forensic CTF challenge for CSC CTF 2026 using ZIP extraction, image reconstruction, QR-code deception, and steganography.</li>
-            <li>Built a log-based network forensics challenge for CSC CTF Playground, modeling kiosk data exfiltration via DNS tunneling.</li>
-            <li>Required participants to correlate SSH, DNS, and HTTP logs, reconstruct a timeline across a time-zone skew, and decode a multi-layer Base64URL payload hidden in DNS subdomains and HTTP parameters.</li>
+            <li>Designed a multi-stage forensic CTF for CSC CTF 2026: ZIP, image reconstruction, QR deception, steganography.</li>
+            <li>Built a network forensics challenge for CSC CTF Playground: DNS tunneling, log correlation, Base64URL payloads.</li>
           </ul>
         </div>
-      </div>
-      <div class="exp reveal">
-        <div class="period">Sep 2024 — Present</div>
-        <div>
-          <h3>Bachelor's (S1) in Cybersecurity</h3>
-          <div class="org">Universitas Bina Nusantara, Jakarta</div>
-          <ul>
-            <li>BINUS University Kemanggisan.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section id="achievements" class="alt">
   <div class="wrap">
-    <p class="label reveal">02 — Achievements</p>
-    <h2 class="reveal">Competitions &amp; Rankings</h2>
+    <div class="section-head">
+      <p class="label reveal">02 · Achievements</p>
+      <h2 class="reveal">Results on record.</h2>
+    </div>
 
     <div class="ach">
 
@@ -108,33 +118,29 @@
             <button type="button" class="zoom" data-lightbox data-full="assets/img/rtr2-final-competing.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/rtr2-final-competing.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Gregorius and teammate Nicholas working at their laptops during the RISE THE RANGER 2 final">
             </button>
-            <figcaption>Competing in the RISE THE RANGER 2 final alongside teammate Nicholas (left).</figcaption>
+            <figcaption>Final round</figcaption>
           </figure>
           <figure style="--ar:1.5">
             <button type="button" class="zoom" data-lightbox data-full="assets/img/rtr2-final-with-advisor.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/rtr2-final-with-advisor.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Gregorius, academic advisor Ayu, and teammate Nicholas posing in front of the competition backdrop">
             </button>
-            <figcaption>After the final round with teammate Nicholas (right) and academic advisor Ayu (center).</figcaption>
+            <figcaption>With advisor Ayu</figcaption>
           </figure>
           <figure style="--ar:1.5">
             <button type="button" class="zoom" data-lightbox data-full="assets/img/rtr2-final-after.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/rtr2-final-after.jpg" width="900" height="600" loading="lazy" decoding="async" alt="Gregorius and teammate Nicholas posing after the RISE THE RANGER 2 final">
             </button>
-            <figcaption>After the RISE THE RANGER 2 final with teammate Nicholas (right).</figcaption>
+            <figcaption>After the final</figcaption>
           </figure>
         </div>
-        <div class="stats">
-          <div>
-            <div class="big">1st</div>
-            <div class="tag">Qualifier</div>
+        <div class="card-body">
+          <div class="stats">
+            <div><span class="big">1st</span><span class="tag">Qualifier</span></div>
+            <div><span class="big">3rd</span><span class="tag">Honorable Mention · Final</span></div>
           </div>
-          <div>
-            <div class="big">3rd</div>
-            <div class="tag">Honorable Mention · Final Round</div>
-          </div>
+          <h3>RISE THE RANGER 2 (TNI SATSIBER)</h3>
+          <p>Incident Response. National, 1,397 participants. MURI record.</p>
         </div>
-        <h3>RISE THE RANGER 2 (TNI SATSIBER)</h3>
-        <p>Incident Response category. 1st place in the qualifier and 3rd Honorable Mention in the final round. National cyber competition with 1,397 participants, a MURI record for the largest of its kind in Indonesia.</p>
       </article>
 
       <!-- ITFEST 2026 -->
@@ -144,23 +150,22 @@
             <button type="button" class="zoom" data-lightbox data-full="assets/img/itfest-final-team.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/itfest-final-team.jpg" width="1000" height="562" loading="lazy" decoding="async" alt="Aryo, Nicholas, and Gregorius at their desks during the ITFEST 2026 final">
             </button>
-            <figcaption>ITFEST 2026 final team: Aryo (left), Nicholas (center), and Gregorius (right).</figcaption>
+            <figcaption>Aryo · Nicholas · Gregorius</figcaption>
           </figure>
           <figure style="--ar:1.3333">
             <button type="button" class="zoom" data-lightbox data-full="assets/img/itfest-final-gregorius.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/itfest-final-gregorius.jpg" width="900" height="675" loading="lazy" decoding="async" alt="Gregorius concentrating at his laptop during the ITFEST 2026 final">
             </button>
-            <figcaption>Gregorius in the ITFEST 2026 final.</figcaption>
+            <figcaption>Final round</figcaption>
           </figure>
         </div>
-        <div class="stats">
-          <div>
-            <div class="big">6th</div>
-            <div class="tag">Final · Top 10 of 33 teams</div>
+        <div class="card-body">
+          <div class="stats">
+            <div><span class="big">6th</span><span class="tag">Top 10 of 33 teams</span></div>
           </div>
+          <h3>ITFEST 2026 Finalist</h3>
+          <p>National IT competition by IPB University's Micro IT Community.</p>
         </div>
-        <h3>ITFEST 2026 Finalist</h3>
-        <p>National annual IT competition organized by IPB University's Micro IT Community.</p>
       </article>
 
       <!-- CyberDefenders -->
@@ -168,21 +173,21 @@
         <div class="split">
           <div>
             <div class="block">
-              <div class="big">Top 1%</div>
+              <span class="big">Top 1%</span>
               <h3>CyberDefenders</h3>
-              <p>Solved medium-to-hard labs across endpoint forensics, network forensics, malware analysis, threat hunting, threat intelligence, and cloud forensics.</p>
+              <p>Medium-to-hard labs: endpoint and network forensics, malware, threat hunting, threat intel, cloud.</p>
             </div>
             <div class="block">
-              <div class="big">CCD L1</div>
+              <span class="big">CCD L1</span>
               <h3>Certified CyberDefender Level 1</h3>
-              <p>Issued by CyberDefenders on August 13, 2026. Valid for four years, until August 2030.</p>
+              <p>Issued August 13, 2026. Valid until August 2030.</p>
             </div>
           </div>
           <figure style="--ar:1.2937">
             <button type="button" class="zoom" data-lightbox data-full="assets/img/ccd-l1-certificate.jpg" aria-haspopup="dialog">
               <img src="assets/img/thumbs/ccd-l1-certificate.jpg" width="1000" height="773" loading="lazy" decoding="async" alt="Certified CyberDefender Level 1 certificate issued to Gregorius Ramothy on August 13, 2026">
             </button>
-            <figcaption>Certified CyberDefender Level 1 (CCD L1), issued August 13, 2026.</figcaption>
+            <figcaption>CCD L1 certificate</figcaption>
           </figure>
         </div>
       </article>
@@ -193,36 +198,43 @@
 
 <section id="skills">
   <div class="wrap">
-    <p class="label reveal">03 — Skills</p>
-    <h2 class="reveal">Capabilities</h2>
-    <div class="skills reveal">
-      <div>
+    <div class="section-head">
+      <p class="label reveal">03 · Skills</p>
+      <h2 class="reveal">Capabilities</h2>
+    </div>
+    <div class="skills">
+      <div class="skill reveal">
         <h3>Security</h3>
         <ul>
-          <li>SIEM Log Analysis</li>
+          <li>Digital Forensics</li>
+          <li>Incident Response</li>
           <li>Threat Hunting</li>
-          <li>Phishing Analysis</li>
-          <li>DFIR</li>
+          <li>SIEM Log Analysis</li>
           <li>Malware Analysis</li>
           <li>Reverse Engineering</li>
-          <li>Cloud Security</li>
+          <li>Phishing Analysis</li>
         </ul>
       </div>
-      <div>
+      <div class="skill reveal">
         <h3>Tools</h3>
-        <ul>
-          <li>Autopsy · FTK Imager</li>
-          <li>KAPE · Eric Zimmerman Tools</li>
-          <li>Volatility · Ghidra</li>
-          <li>Wireshark · Splunk</li>
-          <li>Elastic · YARA</li>
+        <ul class="tool-grid">
+          <li class="tool" tabindex="0"><img src="assets/img/tools/fx/autopsy.webp" data-svg="assets/img/tools/fx/autopsy.svg" data-fx="draw" style="--k:0.46" alt="Autopsy" width="200" height="247" loading="lazy" decoding="async"><span class="tip">Autopsy</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/ftk-imager.png" data-svg="assets/img/tools/fx/ftk-imager.svg" data-fx="scan" style="--k:1.12" alt="FTK Imager" width="160" height="160" loading="lazy" decoding="async"><span class="tip">FTK Imager</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/kape.png" data-svg="assets/img/tools/fx/kape.svg" data-fx="glitch" style="--k:0.9" alt="KAPE" width="160" height="160" loading="lazy" decoding="async"><span class="tip">KAPE</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/ez-tools.png" data-svg="assets/img/tools/fx/ez-tools.svg" data-fx="assemble" style="--k:1.1" alt="Eric Zimmerman Tools" width="103" height="131" loading="lazy" decoding="async"><span class="tip">Eric Zimmerman Tools</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/fx/volatility.webp" data-svg="assets/img/tools/fx/volatility.svg" data-fx="heartbeat" style="--k:0.81" alt="Volatility" width="151" height="140" loading="lazy" decoding="async"><span class="tip">Volatility</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/ghidra.svg" data-svg="assets/img/tools/fx/ghidra.svg" data-fx="blur" style="--k:1.05" alt="Ghidra" width="64" height="64" loading="lazy" decoding="async"><span class="tip">Ghidra</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/wireshark.svg" data-svg="assets/img/tools/fx/wireshark.svg" data-fx="wipe" style="--k:1.15" alt="Wireshark" width="64" height="64" loading="lazy" decoding="async"><span class="tip">Wireshark</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/splunk.svg" data-svg="assets/img/tools/fx/splunk.svg" data-fx="squash" style="--k:1.07" alt="Splunk" width="64" height="64" loading="lazy" decoding="async"><span class="tip">Splunk</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/elastic.svg" data-svg="assets/img/tools/fx/elastic.svg" data-fx="pop" style="--k:1.25" alt="Elastic" width="64" height="64" loading="lazy" decoding="async"><span class="tip">Elastic</span></li>
+          <li class="tool" tabindex="0"><img src="assets/img/tools/yara.svg" data-svg="assets/img/tools/fx/yara.svg" data-fx="build" alt="YARA" width="1747" height="613" style="width:92%;height:auto;--k:1.27" loading="lazy" decoding="async"><span class="tip">YARA</span></li>
         </ul>
       </div>
-      <div>
+      <div class="skill reveal">
         <h3>Languages</h3>
         <ul>
-          <li>Indonesian, native</li>
-          <li>English, professional</li>
+          <li>Indonesian <span class="chip-note">native</span></li>
+          <li>English <span class="chip-note">professional</span></li>
         </ul>
       </div>
     </div>
@@ -230,16 +242,22 @@
 </section>
 
 <section id="contact" class="contact alt">
-  <div class="wrap reveal">
-    <p class="label">04 — Contact</p>
-    <p class="big-text">Let's talk.<br><em><a href="mailto:gregorius.raja@binus.ac.id">gregorius.raja@binus.ac.id</a></em></p>
-    <div class="meta">
-      <a href="https://www.linkedin.com/in/gregorius-ramothy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://cyberdefenders.org/p/gramothy/" target="_blank" rel="noopener noreferrer">CyberDefenders</a>
-      <span>
-        <button type="button" id="copy-email" data-email="gregorius.raja@binus.ac.id">Copy email</button>
-        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
-      </span>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="label">04 · Contact</p>
+      <h2 class="big-text">Let's talk.</h2>
+      <a class="email-link" href="mailto:gregoriusramothy@gmail.com">gregoriusramothy@gmail.com</a>
+    </div>
+
+    <div class="contact-actions reveal">
+      <a class="btn btn-solid" href="mailto:gregoriusramothy@gmail.com">Send an email</a>
+      <button type="button" class="btn" id="copy-email" data-email="gregoriusramothy@gmail.com">Copy email</button>
+      <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="socials reveal">
+      <a href="https://www.linkedin.com/in/gregorius-ramothy/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://cyberdefenders.org/p/gramothy/" target="_blank" rel="noopener noreferrer">CyberDefenders ↗</a>
     </div>
   </div>
 </section>
@@ -250,7 +268,7 @@
   <div class="wrap">
     <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
     <span>Jakarta, Indonesia</span>
-    <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top</a>
+    <a href="#top">Top ↑</a>
   </div>
 </footer>
 
