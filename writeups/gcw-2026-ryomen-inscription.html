@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryomen Inscription | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from GCW 2.0 CTF Qualifier 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">GCW 2.0 CTF Qualifier · 2026</p>
+    <h1>Ryomen Inscription</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>Given <code>cursed.raw</code> and <code>flag.enc</code>. I started by analyzing <code>cursed.raw</code> with Volatility3.</p>
+<p><img src="assets/gcw-675798acbb.webp" alt="Screenshot 1 from the Ryomen Inscription writeup" width="1200" height="901" loading="lazy" decoding="async"></p>
+<p>There were several suspicious <code>.exe</code> files, and each one was followed by a <code>conhost.exe</code> process.</p>
+<p><img src="assets/gcw-bdeeef02b1.webp" alt="Screenshot 2 from the Ryomen Inscription writeup" width="1200" height="595" loading="lazy" decoding="async"></p>
+<p>To narrow the scope, I scanned with <code>cmdscan</code> / <code>consoles</code>:</p>
+<p><img src="assets/gcw-07f17aa8e9.webp" alt="Screenshot 3 from the Ryomen Inscription writeup" width="1200" height="707" loading="lazy" decoding="async"></p>
+<p>This showed a file called <code>decoy.ps1</code>. I dumped it:</p>
+<p><img src="assets/gcw-b74ce8ff12.webp" alt="Screenshot 4 from the Ryomen Inscription writeup" width="887" height="58" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-d70c725366.webp" alt="Screenshot 5 from the Ryomen Inscription writeup" width="767" height="335" loading="lazy" decoding="async"></p>
+<p><code>decoy.ps1</code> adds noise to the process list using a list of names. But that list has one suspicious file that is excluded: <code>domain.exe</code>. I dumped <code>domain.exe</code> and asked Codex to reverse it (sorry if the Codex chat is unclear, it got compacted 🙂):</p>
+<p><img src="assets/gcw-2d4798ecce.webp" alt="Screenshot 6 from the Ryomen Inscription writeup" width="978" height="716" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-93a3653b46.webp" alt="Screenshot 7 from the Ryomen Inscription writeup" width="966" height="588" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-ef2a333d65.webp" alt="Screenshot 8 from the Ryomen Inscription writeup" width="948" height="682" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-146a40f770.webp" alt="Screenshot 9 from the Ryomen Inscription writeup" width="965" height="762" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-24f120729a.webp" alt="Screenshot 10 from the Ryomen Inscription writeup" width="955" height="752" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-705c499258.webp" alt="Screenshot 11 from the Ryomen Inscription writeup" width="940" height="682" loading="lazy" decoding="async"></p>
+<p><strong>Solver:</strong></p>
+<pre><code class="language-javascript">const fs = require(&quot;fs&quot;);
+const crypto = require(&quot;crypto&quot;);
+const dump = fs.readFileSync(&quot;pid.6740.dmp&quot;);
+const carrier = Buffer.from(&quot;RZ7::ZsrESd3ocgIvmsGP0XTKqesN&quot;);
+const tokenOffset = dump.indexOf(carrier);
+if (tokenOffset === -1) {
+  throw new Error(&quot;Carrier tidak ditemukan&quot;);
+}
+const rsp = tokenOffset - 0x108;
+const key = dump.subarray(rsp + 0x5d0, rsp + 0x5d0 + 32);
+const iv = dump.subarray(rsp + 0xe10, rsp + 0xe10 + 16);
+const ciphertext = fs.readFileSync(&quot;flag.enc&quot;);
+const decipher = crypto.createDecipheriv(&quot;aes-256-cbc&quot;, key, iv);
+decipher.setAutoPadding(false);
+const plaintext = Buffer.concat([
+  decipher.update(ciphertext),
+  decipher.final(),
+]);
+fs.writeFileSync(&quot;rage_decrypted.gif&quot;, plaintext);
+console.log(&quot;key =&quot;, key.toString(&quot;hex&quot;));
+console.log(&quot;iv  =&quot;, iv.toString(&quot;hex&quot;));
+console.log(&quot;header =&quot;, plaintext.subarray(0, 6).toString(&quot;ascii&quot;));
+</code></pre>
+<p>I edited the decrypted GIF with ezgif to get the frame that contains the flag:</p>
+<p><img src="assets/gcw-d8cc3d90f9.webp" alt="Screenshot 12 from the Ryomen Inscription writeup" width="1200" height="616" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-37e27aeada.webp" alt="Screenshot 13 from the Ryomen Inscription writeup" width="480" height="476" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>GCW{5u7un4_m3m0ry_d15c0v3ry_2026}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="itfest-2026-traitor.html"><span>← Previous</span>Traitor</a>
+    <a class="wu-pager-link wu-next" href="gcw-2026-tidak-terurut-unordered.html"><span>Next →</span>tidak terurut (Unordered)</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/GCW2026/forensics/Ryomen%20Inscription.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

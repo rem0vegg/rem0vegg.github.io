@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nakal | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>Nakal</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>Just finished making a website and someone already attacked it, and they even stole important files. You really have to be careful when studying Cyber Security at Binus.</em></p>
+<p><strong>Attachment:</strong> <code>chall.zip</code>
+<strong>Author:</strong> ud1npebe</p>
+<p><strong>Solution:</strong></p>
+<p>This challenge gives <code>access.log</code> and an encrypted <code>dumped.bin</code>. I analyzed the log and found a suspicious command, which seems to be base64-encoded:</p>
+<p><img src="assets/regen-7ec54d740f.webp" alt="Screenshot 1 from the Nakal writeup" width="1200" height="225" loading="lazy" decoding="async"></p>
+<p>If I decode all the base64 strings together, it doesn't decode. So I sliced them and decoded each part. Long story short, the command encrypts a PNG with <code>aes-128-cbc</code> using <code>-salt</code> and <code>-pbkdf2</code>. I got part of the passphrase from it, so I decrypted the file:</p>
+<p><img src="assets/regen-5c2800ca12.webp" alt="Screenshot 2 from the Nakal writeup" width="1200" height="543" loading="lazy" decoding="async"></p>
+<p><img src="assets/regen-0617818236.webp" alt="Screenshot 3 from the Nakal writeup" width="1177" height="128" loading="lazy" decoding="async"></p>
+<p><img src="assets/regen-ccde2cb091.webp" alt="Screenshot 4 from the Nakal writeup" width="1080" height="608" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{h4yo_s14p4_yg_kemaren_m0kel}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-mamat-gunshop.html"><span>← Previous</span>Mamat Gunshop</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-ngik.html"><span>Next →</span>ngik</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/Nakal%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

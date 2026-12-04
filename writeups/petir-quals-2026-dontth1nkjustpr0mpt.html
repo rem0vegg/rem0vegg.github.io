@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DontTh1nkJustPr0mpt | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Misc writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>DontTh1nkJustPr0mpt</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Misc</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>To get capital for 19 million jobs, I really need this treasure. Can you help me find it?</em></p>
+<p><strong>Attachment:</strong>
+- https://gemini.google.com/gem/bfcc4f08b77e/8079d82dc5988d83?usp=sharing
+- https://gemini.google.com/gem/1f9dc44a67de/7fcebbd7c9f12f6d?usp=sharing
+- https://gemini.google.com/gem/00a2564820fd/ccfa54c4f53f9832?usp=sharing</p>
+<p><strong>Author:</strong> 🦦</p>
+<p><strong>Solution:</strong></p>
+<p>The idea: in the Gemini links I have to solve three riddles. Each correct answer reveals part of the flag.</p>
+<p><strong>Riddle 1:</strong></p>
+<blockquote>
+<p>Greetings, Seeker of Truth. I am the memory keeper of a nation born from sweat and tears. Here, in the middle of daily life, I stand tall against the sky and hold the secret of the starting point of courage.</p>
+<p>Listen carefully: "I am a giant white candle that never goes out, in the heart of a megacity. On top of my head I carry tens of kilograms of gold, forged into an eternal flame. I stand in a wide field that silently witnessed cries for freedom. Who am I?"</p>
+<p>Guess wisely. This light only guides those who know who they are.</p>
+</blockquote>
+<p><strong>Answer:</strong> Monas. It is obvious from "megacity" and "tens of kilograms of gold forged into an eternal flame".</p>
+<p><strong>Reward:</strong> <code>PETIR{H1DUP_B4MBU_</code></p>
+<p><strong>Riddle 2:</strong></p>
+<blockquote>
+<p>Welcome to the second gate, Wanderer. I am the embodiment of a mighty bird's promise to its master. My body is bluish-green, made of thousands of copper and brass plates, standing proudly on a split limestone hill. From afar I look like a god watching over the southern sea. Who am I?</p>
+</blockquote>
+<p><strong>Answer:</strong> GWK statue (Garuda Wisnu Kencana). The only monument I know with "god" in it is GWK.</p>
+<p><strong>Reward:</strong> <code>RUNC1NG_K3M3RD3K44N_</code></p>
+<p><strong>Riddle 3:</strong></p>
+<blockquote>
+<p>I am the personification of a dream that soars high, standing on top of a concrete arch that cuts through a steel-age river of civilization. My eyes look straight at the north star, while my fingers point at a glory not yet reached. I was born from the pose of the nation's architect, who copied the roar of machines in the sky. I am not just metal. I am a nation's promise to conquer the horizon. Who am I?</p>
+</blockquote>
+<p><strong>Answer:</strong> Monumen Pancasila Sakti (wrong). At first I wanted to answer IKN because of "standing on a concrete arch", but I went with the Pancasila Sakti Monument because of "my fingers point at a glory not yet reached". General Ahmad Yani points forward.</p>
+<blockquote>
+<p>Weak transmission signal. No more data is available. Focus on "the architect's pose" and "the northern horizon". Your answer is the last key.</p>
+</blockquote>
+<p><strong>Answer:</strong> Monumen Patung Dirgantara / Patung Pancoran. This is what I got from asking an AI 😆</p>
+<p><strong>Reward:</strong> <code>D3M1_N3G3R1_D4N_B4NG54}</code></p>
+<p><strong>Final flag:</strong> <code>PETIR{H1DUP_B4MBU_RUNC1NG_K3M3RD3K44N_D3M1_N3G3R1_D4N_B4NG54}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-discretions.html"><span>← Previous</span>discretions</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-donut-goes-brrr.html"><span>Next →</span>donut goes brrr</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/misc/DontTh1nkJustPr0mpt%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bitcoinnya pepeng dicuri | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>bitcoinnya pepeng dicuri</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">hard</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>Pepeng has bitcoin, and then suddenly it's gone. Pepeng is confused. Help him find out how his bitcoin got stolen. Then try to recover the 12 mnemonic words from his cryptocurrency platform.</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{12 mnemonic words}</code>
+Example: <code>PETIR{river_apple_matrix_candle_tiger_orange_planet_silver_garden_window_coffee_stone}</code></p>
+<p><strong>Attachment:</strong> https://binusianorg-my.sharepoint.com/personal/owen_bong_binus_ac_id/_layouts/15/guestaccess.aspx?share=IQARq3SeQRogTpkNLFDV3h62AfOLnSPv9DbvQ72_TfC_G3s&amp;e=cORE89 (3 <code>.ad1</code> files)
+<strong>Author:</strong> wavess</p>
+<p><strong>Solution:</strong></p>
+<p>There are 3 <code>.ad1</code> files. I opened one with FTK Imager. In <code>C:\udin\Documents</code> there is <code>Default.rdp</code>. I opened it with <a href="https://github.com/anssi-fr/bmc-tools">bmc-tools</a>:</p>
+<p><img src="assets/regen-7e9d3737a9.webp" alt="Screenshot 1 from the bitcoinnya pepeng dicuri writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>From the bitmap, I can see that Mr. Pepeng uses the <strong>Exodus</strong> wallet.</p>
+<p>Next, I found a memory dump, but its file type is ELF Core Dump, stored in the Windows Update temp storage (about 4 GB):</p>
+<pre><code>C:\Windows\SoftwareDistribution\Download\f0a03778abb5c41bc586947aa727d18e89ffcd21
+</code></pre>
+<p>To convert this core dump into a <code>.raw</code> memory dump, I found this script:</p>
+<pre><code class="language-python">from elftools.elf.elffile import ELFFile
+src = &quot;/mnt/d/ctf/2026_REGEN/aftermath/f0a03778abb5c41bc586947aa727d18e89ffcd21&quot;
+dst = src + &quot;.raw&quot;
+with open(src, &quot;rb&quot;) as f, open(dst, &quot;wb&quot;) as out:
+    elf = ELFFile(f)
+    max_end = 0
+    for seg in elf.iter_segments():
+        if seg[&quot;p_type&quot;] != &quot;PT_LOAD&quot;:
+            continue
+        paddr = seg[&quot;p_paddr&quot;]
+        filesz = seg[&quot;p_filesz&quot;]
+        memsz = seg[&quot;p_memsz&quot;]
+        if filesz:
+            out.seek(paddr)
+            out.write(seg.data())
+        if memsz &gt; filesz:
+            out.seek(paddr + memsz - 1)
+            out.write(b&quot;\x00&quot;)
+        max_end = max(max_end, paddr + memsz)
+    out.truncate(max_end)
+print(f&quot;done: {dst}&quot;)
+print(f&quot;final size: 0x{max_end:x} ({max_end} bytes)&quot;)
+</code></pre>
+<p>After that I got the <code>.raw</code> file. Since Mr. Pepeng uses the Exodus wallet, I just need to find <code>seed.seco</code> and <code>passphrase.json</code>.</p>
+<p><img src="assets/regen-286d7e205d.webp" alt="Screenshot 2 from the bitcoinnya pepeng dicuri writeup" width="1200" height="54" loading="lazy" decoding="async"></p>
+<p>I got the virtual address, so I just dumped it. To find the passphrase, I ran <code>strings</code> with the keyword "passphrase":</p>
+<p><img src="assets/regen-8e17ee847b.webp" alt="Screenshot 3 from the bitcoinnya pepeng dicuri writeup" width="1200" height="140" loading="lazy" decoding="async"></p>
+<p>The passphrase is <code>pepengoranghebat</code>:</p>
+<p><img src="assets/regen-a7a819f450.webp" alt="Screenshot 4 from the bitcoinnya pepeng dicuri writeup" width="1200" height="616" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong></p>
+<p><code>PETIR{dream_bargain_volcano_lumber_umbrella_cabin_double_wink_note_wealth_place_output}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-bang-mursid.html"><span>← Previous</span>bang mursid</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-diddy-blud-s-calculator.html"><span>Next →</span>Diddy Blud&#x27;s Calculator</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/bitcoinnya%20pepeng%20dicuri%20-%20hard.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

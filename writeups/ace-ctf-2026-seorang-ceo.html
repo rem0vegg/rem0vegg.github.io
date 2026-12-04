@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seorang CEO | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from ACE CTF 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">ACE CTF · 2026</p>
+    <h1>seorang CEO</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><img src="assets/ace-1a2ca2eebf.webp" alt="Screenshot 1 from the seorang CEO writeup" width="611" height="571" loading="lazy" decoding="async"></p>
+<h3>Executive Summary</h3>
+<p>This challenge gives <code>android_data</code> and <code>challenge.pcap</code>. Players must do a digital forensics investigation to answer a series of questions and uncover who is behind the incident. We analyzed Android artifacts (SQLite databases, SMS, and Chrome history) and the app <code>com.sebuahapel.kedai</code>.</p>
+<p>Reverse engineering shows that the app runs a background service. The service encrypts every file in the Download folder with AES-256-CBC using a hardcoded key, then sends the encrypted output to a server over HTTP. The same hardcoded key can decrypt the files recorded in the PCAP, so the document contents can be recovered.</p>
+<p>The recovered artifacts include documents and a set of QR codes. After we rebuilt them, they point to the main culprit. The investigation shows that the CEO made the malware himself. It also gives the answers to the rest of the challenge, ending with <code>codenuklir</code> as the final flag.</p>
+<h3>Technical Report</h3>
+<p><strong>Question 1:</strong> The DFIR team secured an Android device that belongs to the CEO of a coffee shop. Before further analysis, identify the Google account registered on the device. (format: <code>email@example.com</code>)</p>
+<p><img src="assets/ace-67f035c22d.webp" alt="Screenshot 2 from the seorang CEO writeup" width="1101" height="630" loading="lazy" decoding="async"></p>
+<p>After searching Google, I looked for the db file at that path and opened it with DB Browser.</p>
+<p><img src="assets/ace-22f88cd8cb.webp" alt="Screenshot 3 from the seorang CEO writeup" width="861" height="287" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>akusangceo1337@gmail.com</code></p>
+<p><strong>Question 2:</strong> What is the phone number of the sender who said the QR code was ready to download? (format: <code>08xxx...</code>)</p>
+<p>I searched Google and found https://www.magnetforensics.com/blog/android-messaging-forensics-sms-mms-and-beyond/. SMS history is stored in <code>..\data\data\com.android.providers.telephony\database\mmssms.db</code>. I went to that path and opened it with DB Browser.</p>
+<p><img src="assets/ace-4157bc4013.webp" alt="Screenshot 4 from the seorang CEO writeup" width="1200" height="186" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>08123456789</code></p>
+<p><strong>Question 3:</strong> Based on the SMS content, which folder was the QR code saved in? (format: folder name, lowercase)</p>
+<p><strong>Answer:</strong> <code>download</code></p>
+<p><strong>Question 4:</strong> Before the incident, the victim searched Google for how to grow his business. What was his first search keyword? (format: as in the search history)</p>
+<p>I found Chrome's history in the <code>History</code> file at <code>\data\user\0\com.android.chrome\app.chrome\Default</code>.</p>
+<p><img src="assets/ace-34395bfab2.webp" alt="Screenshot 5 from the seorang CEO writeup" width="1200" height="394" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>cara membuat cafe ramai</code> (Indonesian for "how to make a cafe busy")</p>
+<p><strong>Question 5:</strong> What key was used to decrypt the files? (format: 32-bit key length)</p>
+<p>The source code of the app is in <code>\data\user\0\com.sebuahapel.kedai\files\app</code>.</p>
+<p><img src="assets/ace-66fe0c28ca.webp" alt="Screenshot 6 from the seorang CEO writeup" width="1200" height="385" loading="lazy" decoding="async"></p>
+<p>I analyzed <code>main.pyc</code> with PyLingual. Nothing important was there, but the app calls <code>service.pyc</code> in the background when it starts. Then I analyzed <code>service.pyc</code> with PyLingual and found the key:</p>
+<p><img src="assets/ace-e74c4ca478.webp" alt="Screenshot 7 from the seorang CEO writeup" width="1200" height="350" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>12345678901234567890123456789012</code></p>
+<p><strong>Question 6:</strong> Who has the highest salary at the coffee shop? (format: full name, lowercase)</p>
+<p>The <code>challenge.pcap</code> has many HTTP objects, including <code>Salary.xlsx</code>, <code>Employee_Handbook.pdf</code>, and several <code>.png</code> files. But these files are not saved as real files. They are <code>multipart/form-data</code> payloads that still contain headers, the IV, the ciphertext, and the closing boundary. They must be processed before they can be rebuilt and decrypted. Since I already had the key and the file structure, I asked an AI to write a carving and decryption script.</p>
+<p><img src="assets/ace-9a082fa0e0.webp" alt="Screenshot 8 from the seorang CEO writeup" width="1122" height="462" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>indah</code></p>
+<p><strong>Question 7:</strong> Who is the main culprit? (format: <code>codenuklir</code>)</p>
+<p><img src="assets/ace-31fe812011.webp" alt="Screenshot 9 from the seorang CEO writeup" width="1200" height="214" loading="lazy" decoding="async"></p>
+<p><strong>Answer:</strong> <code>N0b0dYKn0w5</code></p>
+<p><strong>Code (<code>solver.py</code>):</strong></p>
+<pre><code class="language-python">import os
+import re
+from pathlib import Path
+from Cryptodome.Cipher import AES
+from Cryptodome .Util.Padding import unpad
+# AES-256 key (32 bytes)
+KEY = b&quot;12345678901234567890123456789012&quot;
+INPUT_DIR = &quot;.&quot;
+OUTPUT_DIR = &quot;decrypted&quot;
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+def extract_payload(data):
+    &quot;&quot;&quot;
+    Extracts the multipart payload.
+    The payload starts after the first CRLFCRLF
+    and ends before the closing boundary.
+    &quot;&quot;&quot;
+    sep = b&quot;\r\n\r\n&quot;
+    idx = data.find(sep)
+    if idx == -1:
+        raise Exception(&quot;Header multipart tidak ditemukan&quot;)
+    payload = data[idx + len(sep):]
+    # The boundary is at the start of the file
+    first_line_end = data.find(b&quot;\r\n&quot;)
+    boundary = data[:first_line_end]
+    closing = b&quot;\r\n&quot; + boundary + b&quot;--&quot;
+    end = payload.rfind(closing)
+    if end == -1:
+        raise Exception(&quot;Closing boundary tidak ditemukan&quot;)
+    payload = payload[:end]
+    return payload
+def decrypt_file(path):
+    with open(path, &quot;rb&quot;) as f:
+        data = f.read()
+    payload = extract_payload(data)
+    if len(payload) &lt; 16:
+        raise Exception(&quot;Payload terlalu pendek&quot;)
+    iv = payload[:16]
+    ciphertext = payload[16:]
+    cipher = AES.new(KEY, AES.MODE_CBC, iv)
+    plaintext = unpad(cipher.decrypt(ciphertext), AES.block_size)
+    out = os.path.join(OUTPUT_DIR, Path(path).name)
+    with open(out, &quot;wb&quot;) as f:
+        f.write(plaintext)
+    print(f&quot;[+] {path} -&gt; {out}&quot;)
+def main():
+    for name in sorted(os.listdir(INPUT_DIR)):
+        if re.fullmatch(r&quot;upload(\(\d+\))?&quot;, name):
+            try:
+                decrypt_file(name)
+            except Exception as e:
+                print(f&quot;[-] {name}: {e}&quot;)
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<h3>Conclusion</h3>
+<p>https://chatgpt.com/share/6a4df859-dde8-83ec-9a49-f873b141de9e</p>
+<p><strong>Flag:</strong> <code>ACE{1775dbc47ddee65c1a844a47fd6e344334f3869f}</code></p>
+<p>There were more questions, but I did not finish the write-up, because we gave up and did not pass the qualifier 😅</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="ace-ctf-2026-incident-1.html"><span>← Previous</span>Incident 1</a>
+    <span></span>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/ACECTF2026/forensics/seorang%20CEO.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

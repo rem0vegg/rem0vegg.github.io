@@ -279,6 +279,75 @@
     });
   }
 
+  /* ---------- Writeups: category filter + show more ---------- */
+  var wuRoot = document.getElementById("writeups");
+  if (wuRoot) {
+    var WU_ROWS = 4; // rows shown before "Show all" (measured: 4 rows at every breakpoint)
+    var wuGrid = wuRoot.querySelector(".wu-grid");
+    var wuCards = Array.prototype.slice.call(wuRoot.querySelectorAll(".wu"));
+    var wuChips = Array.prototype.slice.call(wuRoot.querySelectorAll(".wu-filters button"));
+    var wuMore = wuRoot.querySelector(".wu-more");
+    var wuCount = wuRoot.querySelector(".wu-count");
+    var wuFilter = "all";
+    var wuExpanded = false;
+
+    var wuRender = function () {
+      var matches = wuCards.filter(function (c) {
+        return wuFilter === "all" || c.dataset.cat === wuFilter;
+      });
+      var cols = getComputedStyle(wuGrid).gridTemplateColumns.split(" ").length || 1;
+      var perPage = cols * WU_ROWS;
+      var limit = wuExpanded ? matches.length : perPage;
+      wuCards.forEach(function (c) { c.hidden = true; });
+      matches.forEach(function (c, i) { c.hidden = i >= limit; });
+      wuCount.textContent = "Showing " + Math.min(limit, matches.length) + " of " + matches.length;
+      wuMore.hidden = matches.length <= perPage;
+      wuMore.textContent = wuExpanded ? "Show fewer" : "Show all " + matches.length;
+      wuMore.setAttribute("aria-expanded", String(wuExpanded));
+    };
+
+    wuChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        wuFilter = chip.dataset.filter;
+        wuExpanded = false;
+        wuChips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+        wuRender();
+      });
+    });
+    wuMore.addEventListener("click", function () {
+      wuExpanded = !wuExpanded;
+      wuRender();
+    });
+    // Sorting reorders the cards in the DOM (and the array), then the filter/limit runs again
+    var wuSort = wuRoot.querySelector("#wu-sort");
+    var cmpTitle = function (a, b) { return a.dataset.title.localeCompare(b.dataset.title); };
+    var wuSorters = {
+      event: function (a, b) { return a.dataset.event - b.dataset.event || cmpTitle(a, b); },
+      difficulty: function (a, b) { return a.dataset.diff - b.dataset.diff || cmpTitle(a, b); },
+      category: function (a, b) { return a.dataset.catname.localeCompare(b.dataset.catname) || cmpTitle(a, b); },
+      title: cmpTitle
+    };
+    if (wuSort) {
+      wuSort.addEventListener("change", function () {
+        wuCards.sort(wuSorters[wuSort.value] || wuSorters.event);
+        wuCards.forEach(function (c) { wuGrid.appendChild(c); });
+        wuRender();
+      });
+    }
+
+    // Column count changes with width, so the visible row count is recomputed on resize
+    var wuResizeFrame = false;
+    window.addEventListener("resize", function () {
+      if (wuResizeFrame) return;
+      wuResizeFrame = true;
+      window.requestAnimationFrame(function () {
+        wuResizeFrame = false;
+        wuRender();
+      });
+    });
+    wuRender();
+  }
+
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById("copy-email");
   var status = document.getElementById("copy-status");

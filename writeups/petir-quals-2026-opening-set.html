@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening set | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Crypto writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>Opening set</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Crypto</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>My friend is obsessed with K-pop. Not casually obsessed, the kind of person who organizes playlists by comeback era and memorizes release dates down to the exact day. He has a terrible habit though. Every password he creates follows the same structure: the title followed by the release date. The release date is always formatted as YYMMDD.</em></p>
+<p><em>Recently, he got locked out of one of his accounts. He swears the password is one of his favorite K-pop titles, but he can't remember which era he was "emotionally attached to" when he made it. To help narrow things down, I compiled a list of titles he frequently listens to. Before the account fully locked, I managed to grab a string of letters and numbers stored by the system. So like... can you recover the password please :)</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{password}</code> Example: <code>PETIR{wearecharliekirk676767}</code>
+<em>Note: The intended solver/tool shouldn't take more than 5 minutes.</em></p>
+<p><strong>Attachment:</strong> <code>hmmmmm.txt</code> &amp; <code>string.txt</code>
+<strong>Author:</strong> red_mito</p>
+<p><strong>Solution:</strong></p>
+<p><code>hmmmmm.txt</code> is a list of SHA256 hashes, and <code>string.txt</code> is a wordlist. At first I thought this was just brute force. But the description says the password is built as a song title plus a date (YYMMDD).</p>
+<p>Since the password format is wordlist + mask, I used <code>hashcat</code> mode 6. This mode takes each wordlist line and appends characters from the mask at the end.</p>
+<p><img src="assets/regen-842157924f.webp" alt="Screenshot 1 from the Opening set writeup" width="1200" height="299" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{loveinmyheart241101}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-ngik.html"><span>← Previous</span>ngik</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-pemanasan.html"><span>Next →</span>pemanasan</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/crypto/Opening%20set%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

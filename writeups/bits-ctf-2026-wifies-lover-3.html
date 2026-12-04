@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wifies_Lover #3 | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Misc writeup from BITS CTF 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">BITS CTF · 2026</p>
+    <h1>Wifies_Lover #3</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Misc</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<blockquote>
+<p><em>"The ocean was chosen because it looks infinite. Somewhere beyond the horizon lies a future drop location, not transmitted directly, only implied. The Resistance left behind a tool called CoolCommand, but its manual was lost during the evacuation. No instructions. No explanation. Only the name remains. Those who use it notice change, but not chaos. Don't Lose Hope, even wrong steps are steps towards a goal."</em></p>
+</blockquote>
+<p>This challenge is the third in the Wifies_Lover series. To reach this world, I needed the coordinates from <strong>Wifies_Lover #2</strong>, which involved cryptography. Since I did not solve that problem, I asked a teammate for the coordinates so I could continue the exploration.</p>
+<p>Upon teleporting to the third world, the description proved accurate. The world was almost entirely ocean, and there were no obvious clues. I initially spent some time stuck, unsure how to proceed. </p>
+<p><img src="https://i.imgur.com/lqPNlZ3.png" alt="Screenshot 1 from the Wifies_Lover #3 writeup" loading="lazy" decoding="async"></p>
+<p>Re-reading the problem description highlighted the hint about <strong>CoolCommand</strong>, which “leaves change, but not chaos.” This suggested that experimentation with this tool was required.</p>
+<p>After investigating the server commands, I found there were only two relevant commands: <code>/guess</code> for submitting coordinates and <code>/coolcommandplugin:cool_command</code>. Running the CoolCommand killed the player immediately, but it subtly modified the spawnpoint.
+<img src="https://i.imgur.com/yPpkQ40.png" alt="Screenshot 2 from the Wifies_Lover #3 writeup" loading="lazy" decoding="async">
+By repeatedly executing the command, I observed that my spawnpoint was confined to a small region around approximately <strong>x: 6749 z: 2465</strong>.</p>
+<p><img src="https://i.imgur.com/3CIcuFl.png" alt="Screenshot 3 from the Wifies_Lover #3 writeup" loading="lazy" decoding="async"></p>
+<p>Focusing on this area, I explored the ocean floor and noticed something unusual. Among the uniform gravel seabed, a single <strong>Suspicious Gravel</strong> block stood out. Its distinct appearance suggested it was the intended clue for the problem.</p>
+<p>Using this observation, I executed <code>/guess</code> directly above the Suspicious Gravel block. This action successfully revealed the flag:</p>
+<pre><code>BITSCTF{L0_S13nt0_W1ls0n}
+</code></pre>
+<p><img src="https://i.imgur.com/f5E1p5n.png" alt="Screenshot 4 from the Wifies_Lover #3 writeup" loading="lazy" decoding="async"></p>
+<hr />
+<h3>Takeaway</h3>
+<p>This challenge was enjoyable because it relied on <strong>careful observation and experimentation</strong> rather than explicit hints. The CoolCommand initially seemed lethal, but repeated use revealed subtle mechanics affecting the spawnpoint. </p>
+<hr />
+<h3>TL;DR – Quick Steps</h3>
+<ul>
+<li>Teleport to Wifies_Lover #3 using coordinates from #2</li>
+<li>Explore the ocean world and realize there are no obvious clues</li>
+<li>Discover that <code>/coolcommandplugin:cool_command</code> subtly shifts your spawnpoint</li>
+<li>Spam the command to restrict your exploration area (around x: 6749 z: 2465)</li>
+<li>Scan the ocean floor and find a <strong>Suspicious_Gravel</strong> block</li>
+<li>Submit <code>/guess</code> directly above the block</li>
+<li>Receive the flag: <code>BITSCTF{L0_S13nt0_W1ls0n}</code></li>
+</ul>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="bits-ctf-2026-wifies-lover-1.html"><span>← Previous</span>Wifies_Lover #1</a>
+    <a class="wu-pager-link wu-next" href="ace-ctf-2026-incident-1.html"><span>Next →</span>Incident 1</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/BITSCTF/misc/wifies_lover%20%233.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

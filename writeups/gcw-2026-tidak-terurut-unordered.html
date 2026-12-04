@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tidak terurut (Unordered) | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from GCW 2.0 CTF Qualifier 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">GCW 2.0 CTF Qualifier · 2026</p>
+    <h1>tidak terurut (Unordered)</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>Given <code>chall.ad1</code> and <code>chall.ad2</code>. I started by analyzing <code>chall.ad1</code> with FTK Imager. Two things stood out:</p>
+<ul>
+<li><code>Users\millkywaay\Desktop</code> contains <code>maybeclue.exe</code></li>
+<li><code>Users\mullkywaay\Documents\flag</code> contains deleted flag artifacts: <code>flag_2.dat</code>, <code>flag_3.dat</code>, <code>flag_4.dat</code>, and <code>flag_5.dat</code></li>
+</ul>
+<p>I analyzed <code>maybeclue.exe</code> next. I ran <code>pyinstxtractor</code> on it, and it worked:</p>
+<p><img src="assets/gcw-1d3234451b.webp" alt="Screenshot 1 from the tidak terurut (Unordered) writeup" width="1200" height="318" loading="lazy" decoding="async"></p>
+<p>Then I analyzed <code>mw.pyc</code> with PyLingual:</p>
+<p><img src="assets/gcw-138442cd54.webp" alt="Screenshot 2 from the tidak terurut (Unordered) writeup" width="1200" height="371" loading="lazy" decoding="async"></p>
+<p>It had nothing important. But when I looked at the icon of <code>maybeclue.exe</code>:</p>
+<p><img src="assets/gcw-3bcac3b483.webp" alt="Screenshot 3 from the tidak terurut (Unordered) writeup" width="151" height="143" loading="lazy" decoding="async"></p>
+<p>The icon gives an order: flag 5 → 4 → 2 → 3. I then looked at the deleted flag artifacts and linked them to this clue. The hexdump of <code>flag_5.dat</code> and <code>flag_3.dat</code> shows that both are the header and trailer of a PDF file:</p>
+<p><img src="assets/gcw-58e0c9dce0.webp" alt="Screenshot 4 from the tidak terurut (Unordered) writeup" width="678" height="683" loading="lazy" decoding="async"></p>
+<p><img src="assets/gcw-07f2c5b808.webp" alt="Screenshot 5 from the tidak terurut (Unordered) writeup" width="760" height="787" loading="lazy" decoding="async"></p>
+<p>I assumed that 4 and 2 are the body of the PDF. So I merged all the flag artifacts in the order from the icon and saved the output as a PDF:</p>
+<p><img src="assets/gcw-2d7e4d7c19.webp" alt="Screenshot 6 from the tidak terurut (Unordered) writeup" width="810" height="55" loading="lazy" decoding="async"></p>
+<p>Here is the flag:</p>
+<p><img src="assets/gcw-4cc15944c7.webp" alt="Screenshot 7 from the tidak terurut (Unordered) writeup" width="1200" height="599" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>GCW{tH3_cAch3d_FAc3_r3bu1ld5_thE_trUTh}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="gcw-2026-ryomen-inscription.html"><span>← Previous</span>Ryomen Inscription</a>
+    <a class="wu-pager-link wu-next" href="bits-ctf-2026-marlboro.html"><span>Next →</span>Marlboro</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/GCW2026/forensics/tidak%20terurut.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

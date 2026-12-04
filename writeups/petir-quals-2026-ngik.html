@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ngik | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>ngik</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">medium</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>A final-year student came to IT Support in a panic. He claimed he had just downloaded a free modified Discord Nitro app from an unofficial forum. Shortly after installing it, all his important documents and thesis files became unavailable, and their extensions changed to <code>.PETIR</code>.</em></p>
+<p><strong>Attachment:</strong> https://drive.google.com/drive/folders/1q6DtCyGoCapo7qYUmq2ph2YIJNbBAdIJ?usp=sharing (password: <code>c2VsYW1hdCBiZWpydWFuZyBzdWtzZXM=</code>)
+<strong>Author:</strong> arenaru</p>
+<p><strong>Solution:</strong></p>
+<p>First I extracted <code>discordnitromod.apk</code> from <code>Android_Disk/sdcard/Download/</code>, then analyzed it with JADX:</p>
+<pre><code class="language-java">public class MainActivity extends AppCompatActivity {
+   private static final byte[] CUSTOM_HEADER = &quot;PETIR&quot;.getBytes(StandardCharsets.UTF_8);
+   private static final String ENCRYPTED_EXTENSION = &quot;.PETIR&quot;;
+   private static final String KEY_USER_INPUT = &quot;activation_code&quot;;
+   private static final String PREFS_NAME = &quot;DiscordNitroModPrefs&quot;;
+   private static final String TAG = &quot;Discord Nitro Mod&quot;;
+   private Button activateButton;
+   private EditText activationCodeEditText;
+   private SharedPreferences sharedPreferences;
+   public native String generateKeyMaterial(String str, String str2);
+   public native String getSecretSalt();
+   static {
+       System.loadLibrary(&quot;ctf&quot;);
+   }
+
+   public SecretKey generateAESKey(String keyMaterial) throws Exception {
+       MessageDigest md = MessageDigest.getInstance(&quot;MD5&quot;);
+       byte[] keyBytes = md.digest(keyMaterial.getBytes(StandardCharsets.UTF_8));
+       return new SecretKeySpec(keyBytes, &quot;AES&quot;);
+   }
+
+   private void encryptAndRename(SecretKey key, File inputFile) throws Exception {
+       Cipher cipher = Cipher.getInstance(&quot;AES/CBC/PKCS5Padding&quot;);
+       byte[] ivBytes = new byte[16];
+       IvParameterSpec ivSpec = new IvParameterSpec(ivBytes);
+       cipher.init(1, key, ivSpec);
+       String originalName = inputFile.getName();
+       String base64Name = Base64.encodeToString(originalName.getBytes(StandardCharsets.UTF_8), 10);
+</code></pre>
+<p>From this code, the encrypted files can be decrypted with the key <code>MD5(activation_code + salt + android_id)</code>, and an IV of 16 zero bytes.</p>
+<p>The <code>activation_code</code> is in <code>Android_Disk\data\data\com.malware.ctf\shared_prefs\DiscordNitroModPrefs.xml</code>:</p>
+<p><img src="assets/regen-44bcf4ab69.webp" alt="Screenshot 1 from the ngik writeup" width="1030" height="248" loading="lazy" decoding="async"></p>
+<p>The <code>android_id</code> is in <code>Android_Disk\data\system\users\0\settings_ssaid.xml</code>:</p>
+<p><img src="assets/regen-8eaf2b1fca.webp" alt="Screenshot 2 from the ngik writeup" width="1200" height="616" loading="lazy" decoding="async"></p>
+<p>To get the salt, I had to analyze <code>libctf.so</code>. I used AI to help, and the salt is <code>PETIR{in1_buk4n_fl4gny4}</code>.</p>
+<p>Since I now have all 3 requirements to decrypt, I asked AI to write a script that decrypts all the encrypted files in the folder:</p>
+<pre><code class="language-python">import base64
+import hashlib
+from pathlib import Path
+from Cryptodome.Cipher import AES
+from Cryptodome.Util.Padding import unpad
+
+INPUT_DIR = Path(r&quot;INPUT_PATH_FOLDER&quot;)
+OUTPUT_DIR = Path(r&quot;OUTPUT_PATH_FOLDER&quot;)
+USER_INPUT = &quot;B5HJ67H8&quot;
+SALT = &quot;PETIR{in1_buk4n_fl4gny4}&quot;
+ANDROID_ID = &quot;103add7c1337aad1&quot;
+IV = b&quot;\x00&quot; * 16
+HEADER = b&quot;PETIR&quot;
+
+key = hashlib.md5((USER_INPUT + SALT + ANDROID_ID).encode()).digest()
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+print(&quot;[+] key =&quot;, key.hex())
+
+for enc_file in INPUT_DIR.glob(&quot;*.PETIR&quot;):
+    data = enc_file.read_bytes()
+    ciphertext = data[len(HEADER):]
+    plaintext = AES.new(key, AES.MODE_CBC, IV).decrypt(ciphertext)
+    plaintext = unpad(plaintext, 16)
+    original_name = base64.b64decode(enc_file.stem).decode()
+    out_path = OUTPUT_DIR / original_name
+    out_path.write_bytes(plaintext)
+    print(f&quot;[+] {enc_file.name} -&gt; {out_path}&quot;)
+</code></pre>
+<p>Then the flag is in <code>Important.pdf</code>:</p>
+<p><img src="assets/regen-7cfcbc894b.webp" alt="Screenshot 3 from the ngik writeup" width="1200" height="310" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{rev3ng_t1p1s_t1p1s}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-nakal.html"><span>← Previous</span>Nakal</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-opening-set.html"><span>Next →</span>Opening set</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/ngik%20-%20medium.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

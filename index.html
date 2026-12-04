@@ -33,6 +33,7 @@
     <div class="links" id="nav-links">
       <a href="#experience">Experience</a>
       <a href="#achievements">Achievements</a>
+      <a href="#writeups">Writeups</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
@@ -196,10 +197,365 @@
   </div>
 </section>
 
+<section id="writeups">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label reveal">03 · Writeups</p>
+      <h2 class="reveal">Writeups.</h2>
+      <p class="wu-lead reveal">45 walkthroughs from six CTFs and competitions, mostly forensics. Read them here, or view the source on <a href="https://github.com/rem0vegg/writeups" target="_blank" rel="noopener noreferrer">GitHub ↗</a>.</p>
+    </div>
+
+    <div class="wu-toolbar reveal">
+      <div class="wu-filters" role="group" aria-label="Filter writeups by category">
+          <button type="button" data-filter="all" aria-pressed="true">All <span>45</span></button>
+          <button type="button" data-filter="forensics" aria-pressed="false">Forensics <span>18</span></button>
+          <button type="button" data-filter="incident-response" aria-pressed="false">Incident Response <span>9</span></button>
+          <button type="button" data-filter="misc" aria-pressed="false">Misc <span>7</span></button>
+          <button type="button" data-filter="crypto" aria-pressed="false">Crypto <span>4</span></button>
+          <button type="button" data-filter="reverse" aria-pressed="false">Reverse <span>4</span></button>
+          <button type="button" data-filter="web" aria-pressed="false">Web <span>2</span></button>
+          <button type="button" data-filter="osint" aria-pressed="false">OSINT <span>1</span></button>
+      </div>
+      <label class="wu-sort">
+        <span>Sort</span>
+        <select id="wu-sort">
+            <option value="event" selected>Event</option>
+            <option value="difficulty">Difficulty</option>
+            <option value="category">Category</option>
+            <option value="title">Title A–Z</option>
+        </select>
+      </label>
+      <p class="wu-count" aria-live="polite"></p>
+    </div>
+
+    <ul class="wu-grid reveal" id="wu-grid">
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="6" data-title="binary insight" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-binary-insight.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span></span>
+              <span class="wu-title">Binary Insight</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="5" data-title="crypto trace" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-crypto-trace.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span></span>
+              <span class="wu-title">Crypto Trace</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="6" data-title="network sentinel" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-network-sentinel.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span></span>
+              <span class="wu-title">Network Sentinel</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="5" data-title="open bucket" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-open-bucket.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span></span>
+              <span class="wu-title">Open Bucket</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="7" data-title="shadow domain" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-shadow-domain.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 3</span></span>
+              <span class="wu-title">Shadow Domain</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="5" data-title="silent breach" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-silent-breach.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span></span>
+              <span class="wu-title">Silent Breach</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="7" data-title="silent powershell" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-silent-powershell.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 3</span></span>
+              <span class="wu-title">Silent Powershell</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="6" data-title="threat trace" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-threat-trace.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 2</span></span>
+              <span class="wu-title">Threat Trace</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="incident-response" data-event="0" data-diff="5" data-title="trojan hunt 2" data-catname="incident response">
+            <a class="wu-link" href="writeups/rtr2-2026-trojan-hunt-2.html">
+              <span class="wu-meta"><span class="wu-cat">Incident Response</span><span class="wu-diff">stage 1</span></span>
+              <span class="wu-title">Trojan Hunt 2</span>
+              <span class="wu-event">RISE THE RANGER 2 · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="1" data-diff="2" data-title="8x8=6x4" data-catname="misc">
+            <a class="wu-link" href="writeups/petir-quals-2026-8x8-6x4.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">8x8=6x4</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="crypto" data-event="1" data-diff="1" data-title="baby gideon" data-catname="crypto">
+            <a class="wu-link" href="writeups/petir-quals-2026-baby-gideon.html">
+              <span class="wu-meta"><span class="wu-cat">Crypto</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">baby gideon</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="1" data-diff="1" data-title="bang mursid" data-catname="misc">
+            <a class="wu-link" href="writeups/petir-quals-2026-bang-mursid.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">bang mursid</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="4" data-title="bitcoinnya pepeng dicuri" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-bitcoinnya-pepeng-dicuri.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">hard</span></span>
+              <span class="wu-title">bitcoinnya pepeng dicuri</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="reverse" data-event="1" data-diff="2" data-title="diddy blud&#x27;s calculator" data-catname="reverse">
+            <a class="wu-link" href="writeups/petir-quals-2026-diddy-blud-s-calculator.html">
+              <span class="wu-meta"><span class="wu-cat">Reverse</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">Diddy Blud&#x27;s Calculator</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="2" data-title="discretions" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-discretions.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">discretions</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="1" data-diff="2" data-title="dontth1nkjustpr0mpt" data-catname="misc">
+            <a class="wu-link" href="writeups/petir-quals-2026-dontth1nkjustpr0mpt.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">DontTh1nkJustPr0mpt</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="reverse" data-event="1" data-diff="2" data-title="donut goes brrr" data-catname="reverse">
+            <a class="wu-link" href="writeups/petir-quals-2026-donut-goes-brrr.html">
+              <span class="wu-meta"><span class="wu-cat">Reverse</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">donut goes brrr</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="reverse" data-event="1" data-diff="1" data-title="harahettaaa" data-catname="reverse">
+            <a class="wu-link" href="writeups/petir-quals-2026-harahettaaa.html">
+              <span class="wu-meta"><span class="wu-cat">Reverse</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">HARAHETTAAA</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="1" data-diff="2" data-title="howl&#x27;s cat" data-catname="misc">
+            <a class="wu-link" href="writeups/petir-quals-2026-howl-s-cat.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">Howl&#x27;s Cat</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="web" data-event="1" data-diff="1" data-title="i love sudoku" data-catname="web">
+            <a class="wu-link" href="writeups/petir-quals-2026-i-love-sudoku.html">
+              <span class="wu-meta"><span class="wu-cat">Web</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">i love sudoku</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="4" data-title="kena sudah wakoor rnd kita" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-kena-sudah-wakoor-rnd-kita.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">hard</span></span>
+              <span class="wu-title">kena sudah wakoor rnd kita</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="crypto" data-event="1" data-diff="2" data-title="kocak geming" data-catname="crypto">
+            <a class="wu-link" href="writeups/petir-quals-2026-kocak-geming.html">
+              <span class="wu-meta"><span class="wu-cat">Crypto</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">Kocak geming</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="3" data-title="lagi dengerin lagu apa mas?" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-lagi-dengerin-lagu-apa-mas.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">medium</span></span>
+              <span class="wu-title">lagi dengerin lagu apa mas?</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="3" data-title="mamat gunshop" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-mamat-gunshop.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">medium</span></span>
+              <span class="wu-title">Mamat Gunshop</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="2" data-title="nakal" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-nakal.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">Nakal</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="3" data-title="ngik" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-ngik.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">medium</span></span>
+              <span class="wu-title">ngik</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="crypto" data-event="1" data-diff="1" data-title="opening set" data-catname="crypto">
+            <a class="wu-link" href="writeups/petir-quals-2026-opening-set.html">
+              <span class="wu-meta"><span class="wu-cat">Crypto</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">Opening set</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="1" data-title="pemanasan" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-pemanasan.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">pemanasan</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="reverse" data-event="1" data-diff="1" data-title="petir antivirus" data-catname="reverse">
+            <a class="wu-link" href="writeups/petir-quals-2026-petir-antivirus.html">
+              <span class="wu-meta"><span class="wu-cat">Reverse</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">petir antivirus</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="1" data-diff="3" data-title="phantom" data-catname="misc">
+            <a class="wu-link" href="writeups/petir-quals-2026-phantom.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span><span class="wu-diff">medium</span></span>
+              <span class="wu-title">Phantom</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="web" data-event="1" data-diff="1" data-title="plain texts are boring" data-catname="web">
+            <a class="wu-link" href="writeups/petir-quals-2026-plain-texts-are-boring.html">
+              <span class="wu-meta"><span class="wu-cat">Web</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">plain texts are boring</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="2" data-title="pppnnnggg" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-pppnnnggg.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">easy</span></span>
+              <span class="wu-title">pppnnnggg</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="crypto" data-event="1" data-diff="4" data-title="valsqotch" data-catname="crypto">
+            <a class="wu-link" href="writeups/petir-quals-2026-valsqotch.html">
+              <span class="wu-meta"><span class="wu-cat">Crypto</span><span class="wu-diff">hard</span></span>
+              <span class="wu-title">Valsqotch</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="1" data-diff="1" data-title="wave to the camera" data-catname="forensics">
+            <a class="wu-link" href="writeups/petir-quals-2026-wave-to-the-camera.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span><span class="wu-diff">baby</span></span>
+              <span class="wu-title">wave to the camera</span>
+              <span class="wu-event">PETIR Quals · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="2" data-diff="99" data-title="durja otw magang" data-catname="forensics">
+            <a class="wu-link" href="writeups/itfest-2026-durja-otw-magang.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">durja otw magang</span>
+              <span class="wu-event">ITFEST · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="2" data-diff="99" data-title="petani durrr" data-catname="forensics">
+            <a class="wu-link" href="writeups/itfest-2026-petani-durrr.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">Petani Durrr</span>
+              <span class="wu-event">ITFEST · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="2" data-diff="99" data-title="traitor" data-catname="forensics">
+            <a class="wu-link" href="writeups/itfest-2026-traitor.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">Traitor</span>
+              <span class="wu-event">ITFEST · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="3" data-diff="99" data-title="ryomen inscription" data-catname="forensics">
+            <a class="wu-link" href="writeups/gcw-2026-ryomen-inscription.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">Ryomen Inscription</span>
+              <span class="wu-event">GCW 2.0 CTF Qualifier · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="3" data-diff="99" data-title="tidak terurut (unordered)" data-catname="forensics">
+            <a class="wu-link" href="writeups/gcw-2026-tidak-terurut-unordered.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">tidak terurut (Unordered)</span>
+              <span class="wu-event">GCW 2.0 CTF Qualifier · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="4" data-diff="99" data-title="marlboro" data-catname="forensics">
+            <a class="wu-link" href="writeups/bits-ctf-2026-marlboro.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">Marlboro</span>
+              <span class="wu-event">BITS CTF · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="osint" data-event="4" data-diff="99" data-title="nostalgia trip" data-catname="osint">
+            <a class="wu-link" href="writeups/bits-ctf-2026-nostalgia-trip.html">
+              <span class="wu-meta"><span class="wu-cat">OSINT</span></span>
+              <span class="wu-title">Nostalgia Trip</span>
+              <span class="wu-event">BITS CTF · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="4" data-diff="99" data-title="wifies_lover #1" data-catname="misc">
+            <a class="wu-link" href="writeups/bits-ctf-2026-wifies-lover-1.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span></span>
+              <span class="wu-title">Wifies_Lover #1</span>
+              <span class="wu-event">BITS CTF · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="misc" data-event="4" data-diff="99" data-title="wifies_lover #3" data-catname="misc">
+            <a class="wu-link" href="writeups/bits-ctf-2026-wifies-lover-3.html">
+              <span class="wu-meta"><span class="wu-cat">Misc</span></span>
+              <span class="wu-title">Wifies_Lover #3</span>
+              <span class="wu-event">BITS CTF · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="5" data-diff="99" data-title="incident 1" data-catname="forensics">
+            <a class="wu-link" href="writeups/ace-ctf-2026-incident-1.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">Incident 1</span>
+              <span class="wu-event">ACE CTF · 2026</span>
+            </a>
+          </li>
+          <li class="wu" data-cat="forensics" data-event="5" data-diff="99" data-title="seorang ceo" data-catname="forensics">
+            <a class="wu-link" href="writeups/ace-ctf-2026-seorang-ceo.html">
+              <span class="wu-meta"><span class="wu-cat">Forensics</span></span>
+              <span class="wu-title">seorang CEO</span>
+              <span class="wu-event">ACE CTF · 2026</span>
+            </a>
+          </li>
+    </ul>
+
+    <div class="wu-more-wrap">
+      <button type="button" class="btn wu-more" aria-expanded="false" aria-controls="wu-grid">Show all</button>
+    </div>
+  </div>
+</section>
+
 <section id="skills">
   <div class="wrap">
     <div class="section-head">
-      <p class="label reveal">03 · Skills</p>
+      <p class="label reveal">04 · Skills</p>
       <h2 class="reveal">Capabilities</h2>
     </div>
     <div class="skills">
@@ -244,7 +600,7 @@
 <section id="contact" class="contact alt">
   <div class="wrap">
     <div class="reveal">
-      <p class="label">04 · Contact</p>
+      <p class="label">05 · Contact</p>
       <h2 class="big-text">Let's talk.</h2>
       <a class="email-link" href="mailto:gregoriusramothy@gmail.com">gregoriusramothy@gmail.com</a>
     </div>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diddy Blud&#x27;s Calculator | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Reverse writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>Diddy Blud&#x27;s Calculator</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Reverse</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<pre><code>Albert: What kind of calc (short for calculator) is this?
+Einstein: This is a Diddy Blud Calc, the sussiest calc that has a mystery hidden behind it.
+Gurt: Yo
+</code></pre>
+<p><strong>Attachment:</strong> <code>diddy-calculator.apk</code>
+<strong>Author:</strong> LONEL</p>
+<p><strong>Solution:</strong></p>
+<p>I analyzed the APK with JADX and opened <code>AndroidManifest.xml</code>. There are 2 activities: <code>MainActivity</code> and <code>DiddyCage</code>.</p>
+<pre><code class="language-xml">&lt;activity
+    android:name=&quot;com.example.diddy_calculator.MainActivity&quot;
+    android:exported=&quot;true&quot;&gt;
+    &lt;intent-filter&gt;
+        &lt;action android:name=&quot;android.intent.action.MAIN&quot;/&gt;
+        &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot;/&gt;
+    &lt;/intent-filter&gt;
+&lt;/activity&gt;
+&lt;activity
+    android:name=&quot;com.example.diddy_calculator.DiddyCage&quot;
+    android:exported=&quot;true&quot;/&gt;
+</code></pre>
+<p>Then I analyzed the <code>DiddyCage</code> class. <code>obtainAgartha()</code> is implemented natively in the <code>ctfcore</code> library:</p>
+<pre><code class="language-java">public class DiddyCage extends AppCompatActivity {
+   public native String obtainAgartha();
+   static {
+       System.loadLibrary(&quot;ctfcore&quot;);
+   }
+</code></pre>
+<p>Then I opened <code>libctfcore.so</code> in IDA and jumped to <code>Java_com_example_diddy_1calculator_DiddyCage_obtainAgartha</code>. There are several blobs from <code>.rodata</code>, and each byte is decrypted with <code>xor cl, 0AAh</code>. Then I ran <code>objdump</code> on <code>.rodata</code>:</p>
+<p><img src="assets/regen-7d8bf104e7.webp" alt="Screenshot 1 from the Diddy Blud&#x27;s Calculator writeup" width="1200" height="625" loading="lazy" decoding="async"></p>
+<p>Then I decrypted it with XOR key <code>0xAA</code>:</p>
+<p><img src="assets/regen-da55029068.webp" alt="Screenshot 2 from the Diddy Blud&#x27;s Calculator writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{adb_stands_for_A_DIDDY_BLUD!!11!}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-bitcoinnya-pepeng-dicuri.html"><span>← Previous</span>bitcoinnya pepeng dicuri</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-discretions.html"><span>Next →</span>discretions</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/reverse/Diddy%20Blud%27s%20Calculator%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

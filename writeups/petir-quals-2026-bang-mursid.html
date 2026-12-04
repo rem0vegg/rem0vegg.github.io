@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bang mursid | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Misc writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>bang mursid</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Misc</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>After failing to cook "udang balon", Mursid has a plan for his next content. He will make his own trend by cooking something special. He wrote the recipe carefully and gave it to you first, asking you to keep it secret. Oke welll... markicob!</em></p>
+<p><strong>Attachment:</strong> <code>recipe.txt</code>
+<strong>Author:</strong> meezchy</p>
+<p><strong>Solution:</strong></p>
+<p>At first I checked the file with <code>file</code>, <code>binwalk</code>, and <code>exiftool</code>, but nothing looked suspicious. So I opened the file. The first thing I noticed was the numbers in the Ingredients list:</p>
+<pre><code>125cupsairesteh,33gcaberawitneraka,71mljahekental,78cupsmieinstancampur,52gtepungserbaguna,76mljeruknipis,48cupssusukental,53ggaramdapur,51mlminyakjelantah,95cupsessencevanilla,110gpalabubuk,65mlsariapel,95gcukamakan,55cupsbawangputih,52mladonanbasah,72gmaduhutan,87cupsgandum utuh,123mlgulacair,82gnasiputih,73cupseskrimvanilla,84mlsaustomat,69gterongungu,80cupspaprikamerah
+</code></pre>
+<p>I took only the numbers:</p>
+<p><code>125 33 71 78 52 76 48 53 51 95 110 65 95 55 52 72 87 123 82 73 84 69 80</code></p>
+<p>Converting from decimal to ASCII gives <code>}!GN4L053_nA_74HW{RITEP</code>. It looks like a flag format, but reversed. So I reversed the numbers and converted them to ASCII:</p>
+<p><img src="assets/regen-706d387b12.webp" alt="Screenshot 1 from the bang mursid writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{WH47_An_350L4NG!}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-baby-gideon.html"><span>← Previous</span>baby gideon</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-bitcoinnya-pepeng-dicuri.html"><span>Next →</span>bitcoinnya pepeng dicuri</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/misc/bang%20mursid%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

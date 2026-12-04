@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petani Durrr | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from ITFEST 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">ITFEST · 2026</p>
+    <h1>Petani Durrr</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>Given a pcap and an Android dump.</p>
+<p>I analyzed the pcap first. I found HTTP traffic to <code>https://caviar-unmarked-shush.ngrok-free.dev/get_flag</code>. I opened the response, and it contained a hex string:</p>
+<p><img src="assets/itfest-c3d2452598.webp" alt="Screenshot 1 from the Petani Durrr writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>I decoded the hex and then applied ROT13. That gave the flag:</p>
+<p><img src="assets/itfest-2e83b5bb4e.webp" alt="Screenshot 2 from the Petani Durrr writeup" width="1200" height="570" loading="lazy" decoding="async"></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="itfest-2026-durja-otw-magang.html"><span>← Previous</span>durja otw magang</a>
+    <a class="wu-pager-link wu-next" href="itfest-2026-traitor.html"><span>Next →</span>Traitor</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/ITFEST2026/forensics/Petani%20Durrr.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

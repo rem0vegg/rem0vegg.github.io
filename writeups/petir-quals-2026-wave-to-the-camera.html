@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wave to the camera | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>wave to the camera</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>say cheeeeese</em></p>
+<p><strong>Flag format:</strong> <code>{part1_part2}</code>
+<strong>Attachment:</strong> <code>challenge.mp3</code>
+<strong>Author:</strong> gigachen</p>
+<p><strong>Solution:</strong></p>
+<p>I opened <code>challenge.mp3</code> in Audacity to check the spectrogram, but Audacity showed an error and suggested using ffmpeg:</p>
+<p><img src="assets/regen-c0f008ee4a.webp" alt="Screenshot 1 from the wave to the camera writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>Then I checked the spectrum with ffmpeg:</p>
+<pre><code>ffplay -f lavfi &quot;amovie=challenge.mp3,showspectrumpic=s=1280x720&quot;
+</code></pre>
+<p><img src="assets/regen-1da9d149fd.webp" alt="Screenshot 2 from the wave to the camera writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>There seems to be a flag format here. So I made a bigger spectrum and zoomed in with:</p>
+<pre><code>ffplay -f lavfi &quot;amovie=challenge.mp3,showspectrumpic=s=8192x2048, crop=2000:1500:1500:200&quot;
+</code></pre>
+<p><img src="assets/regen-b3fff1e9ea.webp" alt="Screenshot 3 from the wave to the camera writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>It is much clearer now. The first part of the flag is <code>PETIR{dont_forget_to}</code>.</p>
+<p>Next I ran <code>binwalk</code> on <code>challenge.mp3</code>:</p>
+<p><img src="assets/regen-3d46a84f0e.webp" alt="Screenshot 4 from the wave to the camera writeup" width="1200" height="271" loading="lazy" decoding="async"></p>
+<p>It found a zip file, so I extracted it with <code>binwalk</code>:</p>
+<p><img src="assets/regen-c1bf0e11f1.webp" alt="Screenshot 5 from the wave to the camera writeup" width="973" height="676" loading="lazy" decoding="async"></p>
+<p>After extracting, there is a <code>pt2.jpg</code>. I checked its metadata and found the second part of the flag: <code>take_more_photos_zx9w2m41pq}</code>.</p>
+<p><strong>Flag:</strong> <code>PETIR{dont_forget_to_take_more_photos_zx9w2m41pq}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-valsqotch.html"><span>← Previous</span>Valsqotch</a>
+    <a class="wu-pager-link wu-next" href="itfest-2026-durja-otw-magang.html"><span>Next →</span>durja otw magang</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/wave%20to%20the%20camera%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

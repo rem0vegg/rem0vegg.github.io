@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>discretions | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>discretions</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span><span class="wu-diff">easy</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>not discrete, but discreet maths</em></p>
+<p><strong>Flag format:</strong> <code>PETIR{omg_is_this_a_flag}</code>
+<strong>Attachment:</strong> <code>Dismath_Quantifiers_Assigment.docx</code>
+<strong>Author:</strong> snakebyte</p>
+<p><strong>Solution:</strong></p>
+<p>The challenge gives a <code>.docx</code>. I analyzed it with <code>oleid</code>, and there is an external relationship with High risk pointing to https://github.com/f1ndm3e/dismath-assignment/blob/main/dismath%20assignment.dotm</p>
+<p><img src="assets/regen-33bbf2ba98.webp" alt="Screenshot 1 from the discretions writeup" width="1200" height="631" loading="lazy" decoding="async"></p>
+<p>I analyzed that <code>.dotm</code> file with <code>oleid</code> again, and it contains a macro. I checked the macro with <code>olevba</code>:</p>
+<p><img src="assets/regen-964ce1fcc9.webp" alt="Screenshot 2 from the discretions writeup" width="815" height="598" loading="lazy" decoding="async"></p>
+<p>The macro has a hex-encoded string. When joined, it is a Google Drive link to download <code>flag.zip</code>, which is encrypted with a password:</p>
+<p><img src="assets/regen-98406f809a.webp" alt="Screenshot 3 from the discretions writeup" width="916" height="766" loading="lazy" decoding="async"></p>
+<p><img src="assets/regen-66747b5227.webp" alt="Screenshot 4 from the discretions writeup" width="1200" height="40" loading="lazy" decoding="async"></p>
+<p>Then I checked <code>document.xml</code> in the <code>.dotm</code> and found this text:</p>
+<blockquote>
+<p>In plain sight the message rests, yet deeper still the secret stays. This is the key, though not what one thinks. Not in the line, but in its dress.</p>
+</blockquote>
+<p>Then I looked at the fonts folder. There are many obfuscated <code>.ttf</code> files:</p>
+<p><img src="assets/regen-64560502d2.webp" alt="Screenshot 5 from the discretions writeup" width="775" height="366" loading="lazy" decoding="async"></p>
+<p>I checked which font the file uses. It turns out to be <strong>Shehroz</strong>, with <code>font8.odttf</code> and <code>font9.odttf</code>:</p>
+<p><img src="assets/regen-2f4abcf28d.webp" alt="Screenshot 6 from the discretions writeup" width="1114" height="171" loading="lazy" decoding="async"></p>
+<p>I asked AI about it, and it said: <em>"ODTTF Obfuscation (ECMA-376). The <code>.odttf</code> format is a normal TrueType/OpenType font, but the first 32 bytes are XORed with a key derived from the font's GUID."</em></p>
+<p>So I asked AI to write a deobfuscation script:</p>
+<pre><code class="language-python">import uuid
+g = uuid.UUID('{B819BDCF-0033-42AC-9676-6A11959CA4D5}')
+# bytes_le = little-endian representation (16 bytes)
+# then reversed
+key = bytes(reversed(g.bytes_le))
+with open('font8.odttf', 'rb') as f:
+    data = bytearray(f.read())
+# XOR only the first 32 bytes, cycling the 16-byte key
+for i in range(32):
+    data[i] ^= key[i % 16]
+# Now data is a valid TTF/OTF
+with open('shehroz8.ttf', 'wb') as f:
+    f.write(data)
+</code></pre>
+<p>After that I got the deobfuscated TTF. I checked all the characters in the font with https://fontdrop.info/#/?darkmode=true</p>
+<p><img src="assets/regen-ca70194d0e.webp" alt="Screenshot 7 from the discretions writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>There is a password: <code>C0ngra4ts_Gng!!!!</code>. I used it to extract <code>flag.zip</code> and open <code>flag.txt</code> to get the flag:</p>
+<p><img src="assets/regen-954b5b360d.webp" alt="Screenshot 8 from the discretions writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>PETIR{m4croh4rd_4nd_w3ird_f0nts_uwu_owo}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-diddy-blud-s-calculator.html"><span>← Previous</span>Diddy Blud&#x27;s Calculator</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-dontth1nkjustpr0mpt.html"><span>Next →</span>DontTh1nkJustPr0mpt</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/forensics/discretions%20-%20easy.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

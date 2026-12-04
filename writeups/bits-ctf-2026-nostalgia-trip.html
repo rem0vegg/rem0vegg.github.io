@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nostalgia Trip | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="OSINT writeup from BITS CTF 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">BITS CTF · 2026</p>
+    <h1>Nostalgia Trip</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">OSINT</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<blockquote>
+<p><em>"Go back in time maybe a decade or so, and play Geoguessr from a world you may or may not know. Enjoy :)"</em></p>
+</blockquote>
+<p>This challenge took me the longest to solve, and I didn’t document much while doing it, but here’s a structured summary of my approach, findings, and tools used.</p>
+<p>The web-based challenge hosted <strong>10 questions</strong>, each providing a screenshot from different locations in <strong>Hermitcraft Season 6</strong>. The objective was to determine the exact in-game coordinates corresponding to each image.</p>
+<p><img src="https://i.imgur.com/mXdf2Lw.png" alt="Screenshot 1 from the Nostalgia Trip writeup" loading="lazy" decoding="async"></p>
+<p>Here’s an example of one of the screenshots:</p>
+<p><img src="https://i.imgur.com/ledQpT1.png" alt="Screenshot 2 from the Nostalgia Trip writeup" loading="lazy" decoding="async"></p>
+<hr />
+<h3>Step 1 – Initial Attempt: 3D Map View</h3>
+<p>At first, I considered obtaining the Hermitcraft map to run locally, but then I found a <strong>3D View Hermitcraft Map</strong> online. This allowed me to solve roughly <strong>4–5 questions</strong> by matching visible landmarks in the screenshots with locations in the 3D map.</p>
+<p><img src="https://i.imgur.com/SIzK0Pr.jpeg" alt="Screenshot 3 from the Nostalgia Trip writeup" loading="lazy" decoding="async"></p>
+<hr />
+<h3>Step 2 – Handling Interior Screenshots</h3>
+<p>Some questions were taken <strong>inside buildings</strong>, making it impossible to locate them with the 3D Map View. To solve these, I looked for a full map of <strong>Hermitcraft Season 6</strong> online and found it on the Hermitcraft Fandom page: <a href="https://hermitcraft.fandom.com/wiki/Map_Downloads">Map Downloads</a>.</p>
+<p>I downloaded the world, imported it into my Minecraft client, and explored it to locate the interiors matching the screenshots.</p>
+<hr />
+<h3>Step 3 – Using OSINT for Builder Identification</h3>
+<p>For certain interiors, I needed to identify <strong>who built a specific structure</strong> to find the location. I used open-source intelligence by checking Hermitcraft videos on YouTube. For example, one video that helped was:</p>
+<p><a href="https://www.youtube.com/watch?v=SSxgVNI-Ic4">Hermitcraft Video Reference</a></p>
+<p>By confirming the builder and visual clues, I was able to match the interior shots to the correct coordinates.</p>
+<hr />
+<h3>Step 4 – Advanced Assistance with BlockESP</h3>
+<p>For the <strong>final screenshot</strong>, I had exhausted visual and map-based clues. To confirm the exact location, I used <strong>Doomsday Client</strong> with the <strong>BlockESP</strong> feature to highlight blocks visible in the screenshot. This allowed me to precisely locate the in-game coordinates, even for tricky interior shots.</p>
+<p>Website: <a href="https://doomsdayclient.com/">Doomsday Client</a></p>
+<hr />
+<h3>TL;DR – Quick Steps</h3>
+<ul>
+<li>Start with the <strong>3D View Hermitcraft Map</strong> to solve outdoor location screenshots</li>
+<li>Download Hermitcraft Season 6 map for local exploration of interiors</li>
+<li>Use <strong>OSINT</strong> to identify which player built certain structures</li>
+<li>Explore the world in Minecraft client to match screenshots</li>
+<li>For difficult shots, use <strong>Doomsday Client</strong> + BlockESP to identify exact block positions</li>
+<li>Record the coordinates for each screenshot and submit</li>
+</ul>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="bits-ctf-2026-marlboro.html"><span>← Previous</span>Marlboro</a>
+    <a class="wu-pager-link wu-next" href="bits-ctf-2026-wifies-lover-1.html"><span>Next →</span>Wifies_Lover #1</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/BITSCTF/osint/Nostalgia%20Trip.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

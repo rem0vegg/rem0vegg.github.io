@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>petir antivirus | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Reverse writeup from PETIR Quals 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">PETIR Quals · 2026</p>
+    <h1>petir antivirus</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Reverse</span><span class="wu-diff">baby</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p><em>Since this is still easy, here's a motivating song: Luffy Sings a song on Skypeia</em></p>
+<p><strong>Attachment:</strong> <code>dist.zip</code></p>
+<p><strong>Solution:</strong></p>
+<p><img src="assets/regen-8e52a6ca68.webp" alt="Screenshot 1 from the petir antivirus writeup" width="1200" height="383" loading="lazy" decoding="async"></p>
+<p>After extracting, I used <code>wasm2wat</code> so that <code>challenge.wasm</code> becomes readable.</p>
+<p><img src="assets/regen-03c7a965e2.webp" alt="Screenshot 2 from the petir antivirus writeup" width="1200" height="917" loading="lazy" decoding="async"></p>
+<p><img src="assets/regen-a34a23a05d.webp" alt="Screenshot 3 from the petir antivirus writeup" width="1200" height="75" loading="lazy" decoding="async"></p>
+<p>At the end of each line there are encrypted bytes and a key. I assumed the bytecode is encrypted with XOR, because the file starts with <code>i32.xor</code>. Then I gave the <code>wasm2wat</code> output to ChatGPT, and it wrote a script to decrypt the bytecode:</p>
+<p><strong><code>solver.py</code></strong></p>
+<pre><code class="language-python"># Target data
+data_bytes = bytes([
+0x77,0x56,0xdd,0x8d,0x30,0x4a,0xcc,0x24,0xcf,0x20,0xf6,0x3d,0x59,0x4a,0xeb,0x1a,
+0x56,0x64,0x7c,0xeb,0x30,0x48,0xf1,0x24,0xfb,0xa6,0x86,0x2b,0xd7,0xbc,0x05,0xd2,
+0x04,0x4c,0xc9,0xa9,0x8a,0x1f,0x5b,0xc3,0x28,0xce,0xa1,0x9a,0x80,0x25,0x4a,0x7b,
+0xd0,0x29,0x46,0xf4,0x2c,0x7b,0xe6,0xa6,0xbb,0x02,0x4b,0xf9,0x3e,0xc6,0xa1,0x8c,
+0x2b,0x4e,0xf5,0xab,0xb8,0x1a,0x57,0x7b,0x7c,0xe2,0x27,0x48,0xf5,0xa6,0x10,0x41,
+0x46,0x45,0xf2,0x9c,0x02,0x5f,0xf6,0xbf,0x8f,0x00,0x4d,0xef,0x11,0xc8,0x35,0xf6,
+0x3a,0x43,0x61,0xf8,0x2c,0x41,0xce,0x29,0xc7,0x3b,0x4d,0xcb,0xb9,0x10,0xde,0xbf,
+0x19,0x44,0x72,0xee,0x19,0x42,0xf2,0xa1,0x80,0xad,0x1e,0x50,0xe7,0x2c,0xc2,0xa1,
+0x80,0x1a,0x65,0xee,0xa1,0x83,0x9a,0x8c,0x11,0xe1,0x3d,0x46,0xf4,0xaa,0x17,0xd0,
+0xb6,0x02,0xd7,0xaf,0x88,0x29,0xf7,0xb4,0x9a,0x9a,0x0e,0x4e,0xc1,0x3f,0xc6,0x23,
+0xcc,0xa6,0xb5,0x96,0x15,0x49,0x6a,0xe0,0xa9,0x3c,0xd6,0x2d,0x42,0x66,0x64,0xf2,
+0xa6,0x84,0x82,0xa7,0x3d,0x50,0xfb,0x90,0x93,0x9b,0x9c,0x23,0xce,0x2d,0x40,0x74,
+0xee,0x21,0x57,0x63,0xed,0x9b,0x8b,0x02,0x67,0x7d,0x7d,0xd8,0x25,0xce,0xbc,0x84,
+0x9b,0x8d,0x00
+])
+
+# PRNG as a generator (safer, no globals)
+def prng(seed):
+    state = seed
+    while True:
+        newbit = ((state &gt;&gt; 0) ^ (state &gt;&gt; 2) ^ (state &gt;&gt; 3) ^ (state &gt;&gt; 5)) &amp; 1
+        state = ((state &gt;&gt; 1) | (newbit &lt;&lt; 31)) &amp; 0xffffffff
+        yield state
+
+# seed from &quot;OLEH&quot;
+seed = int.from_bytes(b&quot;OLEH&quot;, &quot;little&quot;)
+gen = prng(seed)
+
+# decrypt
+flag_bytes = bytearray()
+for b in data_bytes:
+    r = next(gen) &amp; 0xff
+    flag_bytes.append(b ^ r)
+flag = bytes(flag_bytes)
+print(flag)
+print(len(flag))
+</code></pre>
+<p><strong>Flag:</strong></p>
+<p><code>PETIR{This_is_a_tutorial_to_make_a_bomb_first_we_need_to_prepare_the_ingredients_It_consists_of_nitric_acid_sulfuric_acid_glycerin_sodium_bicarbonate_Litmus_paper_cotton_gunpowder_And_the_procedure_is_as_follow}</code></p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="petir-quals-2026-pemanasan.html"><span>← Previous</span>pemanasan</a>
+    <a class="wu-pager-link wu-next" href="petir-quals-2026-phantom.html"><span>Next →</span>Phantom</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/REGEN2026/reverse/petir%20antivirus%20-%20baby.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

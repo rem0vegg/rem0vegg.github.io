@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traitor | Writeup · Gregorius Ramothy</title>
+<meta name="description" content="Forensics writeup from ITFEST 2026.">
+<meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
+    <div class="links" id="nav-links">
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#achievements">Achievements</a>
+      <a href="../index.html#writeups" aria-current="true">Writeups</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+<article class="wu-page wrap">
+  <p class="wu-back"><a href="../index.html#writeups">← All writeups</a></p>
+  <header class="wu-page-head">
+    <p class="label">ITFEST · 2026</p>
+    <h1>Traitor</h1>
+    <div class="wu-meta">
+      <span class="wu-cat">Forensics</span>
+    </div>
+  </header>
+  <div class="wu-body">
+<p>Given <code>chall.ad1</code>, a Windows disk dump.</p>
+<p>There are two users: <code>bagas</code> and <code>bagassetyadi</code>. I started with <code>bagas</code> and found a <code>Notes.txt</code> with this content:</p>
+<p><img src="assets/itfest-202e1b91a0.webp" alt="Screenshot 1 from the Traitor writeup" width="1179" height="630" loading="lazy" decoding="async"></p>
+<p>The dump has the Windows folder but not the important artifacts like Prefetch or winevt. I checked AppData and found 3 Google Chrome profiles: <code>Default</code>, <code>Profile 1</code>, and <code>Profile 2</code>.</p>
+<p><img src="assets/itfest-decaee8d35.webp" alt="Screenshot 2 from the Traitor writeup" width="1200" height="620" loading="lazy" decoding="async"></p>
+<p>After checking all three, <code>Profile 1</code> stood out. Its History has <code>internal_document.pdf</code>, saved in the Downloads folder, but when I checked again it looked deleted:</p>
+<p><img src="assets/itfest-09cda1f892.webp" alt="Screenshot 3 from the Traitor writeup" width="1200" height="638" loading="lazy" decoding="async"></p>
+<p>There is also a saved <code>Login Data</code> file:</p>
+<p><img src="assets/itfest-295b684776.webp" alt="Screenshot 4 from the Traitor writeup" width="1200" height="619" loading="lazy" decoding="async"></p>
+<p>Chrome's <code>Login Data</code> is encrypted with DPAPI, so we can decrypt it using the flow below:</p>
+<p><img src="assets/itfest-46bf567cd3.webp" alt="Screenshot 5 from the Traitor writeup" width="1157" height="612" loading="lazy" decoding="async"></p>
+<p>To decrypt it, we need the masterkey. The masterkey comes from the prekey, which needs the user's SID (<code>%User%/AppData/Roaming/Microsoft/Protect/S-1-xxx</code>) and a password. The password can be found by carving the NTLM hash from the SAM file and brute-forcing it with a wordlist:</p>
+<p><img src="assets/itfest-471d56f655.webp" alt="Screenshot 6 from the Traitor writeup" width="1116" height="681" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-5f776099e2.webp" alt="Screenshot 7 from the Traitor writeup" width="1200" height="643" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-1a6f676e8b.webp" alt="Screenshot 8 from the Traitor writeup" width="1199" height="232" loading="lazy" decoding="async"></p>
+<p><img src="assets/itfest-40606221f4.webp" alt="Screenshot 9 from the Traitor writeup" width="1200" height="153" loading="lazy" decoding="async"></p>
+<p>After logging in, <code>history.php</code> shows <code>internal_document.pdf</code>, which was deleted. But opening it needs a password:</p>
+<p><img src="assets/itfest-16f361073a.webp" alt="Screenshot 10 from the Traitor writeup" width="1200" height="607" loading="lazy" decoding="async"></p>
+<p>I used the password from Claude, but in lowercase, because one point in <code>Notes.txt</code> said so. So it became <code>malachite</code>. This opened the file and gave the flag:</p>
+<p><img src="assets/itfest-d83034b0e1.webp" alt="Screenshot 11 from the Traitor writeup" width="1200" height="605" loading="lazy" decoding="async"></p>
+<p><strong>Flag:</strong> <code>ITFest26{6a669d1d-7e5c-83ec-8334-1e95e2328909}</code></p>
+<p><strong>References:</strong>
+- https://www.kunalganglani.com/blog/chrome-master-key-info-stealer-malware
+- https://github.com/skelsec/pypykatz/wiki/dpapi
+- https://github.com/skelsec/pypykatz/wiki/dpapi-prekey-command
+- https://github.com/skelsec/pypykatz/wiki/dpapi-masterkey-command
+- https://claude.ai/share/b8db2074-3ba8-4cb6-a018-4b8a257478b9</p>
+  </div>
+  <nav class="wu-pager" aria-label="Writeups">
+    <a class="wu-pager-link wu-prev" href="itfest-2026-petani-durrr.html"><span>← Previous</span>Petani Durrr</a>
+    <a class="wu-pager-link wu-next" href="gcw-2026-ryomen-inscription.html"><span>Next →</span>Ryomen Inscription</a>
+  </nav>
+  <p class="wu-source">Source: <a href="https://github.com/rem0vegg/writeups/blob/main/2026/ITFEST2026/forensics/Traitor.md" target="_blank" rel="noopener noreferrer">view the markdown on GitHub ↗</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gregorius Ramothy Lumban Raja</span>
+    <span>Jakarta, Indonesia</span>
+    <a href="../index.html#top">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
